@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Shoprumora.com</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #9e0b28;
+      --primary-dark: #78061c;
+      --bg: #f5f2ed;
+      --card: #ffffff;
+      --text: #181818;
+      --muted: #666666;
+      --border: #e5ded3;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 40px;
+    }
+    .topbar {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255,255,255,0.16);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    .container { max-width: 780px; margin: 16px auto; padding: 0 12px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+    h2 { font-size: 17px; font-weight: 800; margin-bottom: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #333; }
+    .form-control {
+      width: 100%;
+      border: 1px solid #d6cec2;
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 13px;
+      outline: none;
+      font-family: inherit;
+      background: #fff;
+    }
+    textarea.form-control { min-height: 76px; resize: vertical; }
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); }
+    .btn-sm { padding: 6px 10px; font-size: 11.5px; }
+
+    .item-row {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fcfaf7;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .stock-inline { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+    .stock-input {
+      width: 76px;
+      border: 1px solid #ccc4b8;
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .badge-ok { background: var(--success-bg); color: var(--success); padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .badge-out { background: var(--danger-bg); color: var(--danger); padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .toast {
+      position: fixed;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #181818;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      display: none;
+      z-index: 50;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="toast" id="toast"></div>
+
+  <header class="topbar">
+    <div style="font-weight:800;font-size:16px;">🛡️ Shoprumora Admin</div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <a href="index.html">Store View</a>
+      <button class="btn btn-sm" id="logoutBtn" style="background:#fff;color:var(--primary);display:none;">Logout</button>
+    </div>
+  </header>
+
+  <div class="container" id="appRoot"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      onSnapshot,
+      addDoc,
+      doc,
+      updateDoc,
+      deleteDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const ADMIN_UID = "X2Iy9zxKmYQglNlzdLTFg1iwK7G3";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDZOObJ-kW9IboURlRnRo-hG9cvt_5FBmM",
+      authDomain: "shoprumora.firebaseapp.com",
+      databaseURL: "https://shoprumora-default-rtdb.firebaseio.com",
+      projectId: "shoprumora",
+      storageBucket: "shoprumora.firebasestorage.app",
+      messagingSenderId: "564277268845",
+      appId: "1:564277268845:web:14c78939e780e22aac8a64"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let unsubProducts = null;
+    let unsubOrders = null;
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function formatBDT(n) {
+      return "৳" + Number(n || 0).toLocaleString("en-IN");
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      const logoutBtn = document.getElementById("logoutBtn");
+      if (unsubProducts) { unsubProducts(); unsubProducts = null; }
+      if (unsubOrders) { unsubOrders(); unsubOrders = null; }
+
+      if (!user) {
+        logoutBtn.style.display = "none";
+        renderAdminLogin();
+        return;
+      }
+
+      if (user.uid !== ADMIN_UID) {
+        logoutBtn.style.display = "inline-block";
+        document.getElementById("appRoot").innerHTML = `
+          <div class="card" style="text-align:center;">
+            <h2>Access Denied</h2>
+            <p style="font-size:13px;color:#555;margin:8px 0;">এই অ্যাকাউন্টটি অ্যাডমিন হিসেবে অনুমোদিত নয়।</p>
+            <p style="font-size:11.5px;color:#888;">UID: ${user.uid}</p>
+          </div>
+        `;
+        return;
+      }
+
+      logoutBtn.style.display = "inline-block";
+      renderAdminDashboard(user.email);
+      startRealtimeListeners();
+    });
+
+    document.getElementById("logoutBtn").onclick = () => {
+      signOut(auth).then(() => showToast("Logged out"));
+    };
+
+    function renderAdminLogin() {
+      document.getElementById("appRoot").innerHTML = `
+        <div class="card" style="max-width:420px;margin:28px auto;">
+          <h2>Admin Login</h2>
+          <div class="form-group">
+            <label>Admin Email</label>
+            <input type="email" class="form-control" id="admEmail" placeholder="admin@example.com" />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" class="form-control" id="admPass" placeholder="********" />
+          </div>
+          <button class="btn btn-primary" style="width:100%;" id="admLoginBtn">Login to Admin Panel</button>
+        </div>
+      `;
+
+      document.getElementById("admLoginBtn").onclick = async () => {
+        const em = (document.getElementById("admEmail").value || "").trim();
+        const pw = document.getElementById("admPass").value || "";
+        try {
+          await signInWithEmailAndPassword(auth, em, pw);
+          showToast("Admin লগইন সফল হয়েছে");
+        } catch (err) {
+          showToast("লগইন ব্যর্থ: " + err.message);
+        }
+      };
+    }
+
+    function renderAdminDashboard(adminEmail) {
+      document.getElementById("appRoot").innerHTML = `
+        <div class="card">
+          <div style="font-size:12px;color:#666;">Logged in as: <strong>${adminEmail || "Admin"}</strong></div>
+          <div style="font-size:11.5px;color:#666;margin-top:2px;">Admin UID: <code>${ADMIN_UID}</code></div>
+        </div>
+
+        <div class="card">
+          <h2>➕ Add New Product & Stock</h2>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Product Title</label>
+              <input type="text" class="form-control" id="pTitle" placeholder="যেমন: Wireless Earbuds" />
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <input type="text" class="form-control" id="pCat" placeholder="Electronics / Fashion / Home & Living" />
+            </div>
+            <div class="form-group">
+              <label>Price (৳)</label>
+              <input type="number" class="form-control" id="pPrice" placeholder="1200" min="1" />
+            </div>
+            <div class="form-group">
+              <label>Old Price (৳) (ঐচ্ছিক)</label>
+              <input type="number" class="form-control" id="pOldPrice" placeholder="1500" min="0" />
+            </div>
+            <div class="form-group">
+              <label>Stock Quantity (কতটি স্টক আছে)</label>
+              <input type="number" class="form-control" id="pStock" placeholder="10" min="0" />
+            </div>
+            <div class="form-group">
+              <label>Emoji বা Image URL (https://...)</label>
+              <input type="text" class="form-control" id="pImgOrEmoji" placeholder="🎧 অথবা https://..." />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Product Details (বিস্তারিত বিবরণ)</label>
+            <textarea class="form-control" id="pDetails" placeholder="প্রোডাক্টের সাইজ, ফিচার, ওয়ারেন্টি বা স্পেসিফিকেশন লিখুন..."></textarea>
+          </div>
+          <button class="btn btn-primary" id="addProdBtn">Save Product</button>
+        </div>
+
+        <div class="card">
+          <h2>📦 Manage Products & Stock</h2>
+          <div id="adminProductsList">Loading...</div>
+        </div>
+
+        <div class="card">
+          <h2>🧾 Customer Orders & Status Control</h2>
+          <div id="adminOrdersList">Loading...</div>
+        </div>
+      `;
+
+      document.getElementById("addProdBtn").onclick = async () => {
+        const title = (document.getElementById("pTitle").value || "").trim();
+        const category = (document.getElementById("pCat").value || "").trim() || "General";
+        const price = Number(document.getElementById("pPrice").value || 0);
+        const oldPrice = Number(document.getElementById("pOldPrice").value || 0);
+        const stock = Math.max(0, parseInt(document.getElementById("pStock").value || "0", 10));
+        const imgOrEmoji = (document.getElementById("pImgOrEmoji").value || "").trim();
+        const details = (document.getElementById("pDetails").value || "").trim();
+
+        if (!title || price <= 0) {
+          return showToast("প্রোডাক্টের নাম এবং সঠিক দাম দিন");
+        }
+
+        const isUrl = /^https?:\/\//i.test(imgOrEmoji);
+
+        try {
+          await addDoc(collection(db, "products"), {
+            title,
+            category,
+            price,
+            oldPrice,
+            stock,
+            imageUrl: isUrl ? imgOrEmoji : "",
+            emoji: isUrl ? "🛍️" : (imgOrEmoji || "🛍️"),
+            details,
+            createdAt: serverTimestamp()
+          });
+          showToast("প্রোডাক্ট ও স্টক সেভ হয়েছে");
+          document.getElementById("pTitle").value = "";
+          document.getElementById("pPrice").value = "";
+          document.getElementById("pOldPrice").value = "";
+          document.getElementById("pStock").value = "";
+          document.getElementById("pImgOrEmoji").value = "";
+          document.getElementById("pDetails").value = "";
+        } catch (err) {
+          showToast("সেভ করা যায়নি: " + err.message);
+        }
+      };
+    }
+
+    function startRealtimeListeners() {
+      unsubProducts = onSnapshot(collection(db, "products"), (snap) => {
+        const listEl = document.getElementById("adminProductsList");
+        if (!listEl) return;
+        listEl.innerHTML = "";
+
+        if (snap.empty) {
+          listEl.textContent = "কোনো প্রোডাক্ট যোগ করা হয়নি।";
+          return;
+        }
+
+        snap.docs.forEach(d => {
+          const p = d.data();
+          const id = d.id;
+          const stock = Number(p.stock ?? 0);
+
+          const row = document.createElement("div");
+          row.className = "item-row";
+
+          const left = document.createElement("div");
+          left.style.flex = "1";
+
+          const titleEl = document.createElement("div");
+          titleEl.style.fontWeight = "800";
+          titleEl.style.fontSize = "14px";
+          titleEl.textContent = p.title || "Product";
+
+          const meta = document.createElement("div");
+          meta.style.fontSize = "12px";
+          meta.style.color = "#555";
+          meta.style.marginTop = "2px";
+          meta.textContent = `${formatBDT(p.price)} • ${p.category || "General"} • `;
+
+          const badge = document.createElement("span");
+          badge.className = stock > 0 ? "badge-ok" : "badge-out";
+          badge.textContent = stock > 0 ? `In Stock: ${stock}` : "Out of Stock";
+          meta.appendChild(badge);
+
+          const det = document.createElement("div");
+          det.style.fontSize = "12px";
+          det.style.color = "#444";
+          det.style.marginTop = "4px";
+          det.textContent = p.details || "";
+
+          const stockCtrl = document.createElement("div");
+          stockCtrl.className = "stock-inline";
+
+          const lbl = document.createElement("span");
+          lbl.style.fontSize = "12px";
+          lbl.style.fontWeight = "700";
+          lbl.textContent = "Stock:";
+
+          const inp = document.createElement("input");
+          inp.type = "number";
+          inp.min = "0";
+          inp.className = "stock-input";
+          inp.value = stock;
+
+          const updBtn = document.createElement("button");
+          updBtn.className = "btn btn-outline btn-sm";
+          updBtn.textContent = "Update Stock";
+          updBtn.onclick = async () => {
+            const nextStock = Math.max(0, parseInt(inp.value || "0", 10));
+            try {
+              await updateDoc(doc(db, "products", id), { stock: nextStock });
+              showToast("স্টক আপডেট হয়েছে");
+            } catch (e) {
+              showToast("আপডেট ব্যর্থ: " + e.message);
+            }
+          };
+
+          const delBtn = document.createElement("button");
+          delBtn.className = "btn btn-danger btn-sm";
+          delBtn.textContent = "Delete";
+          delBtn.onclick = async () => {
+            try {
+              await deleteDoc(doc(db, "products", id));
+              showToast("প্রোডাক্ট ডিলিট হয়েছে");
+            } catch (e) {
+              showToast("ডিলিট ব্যর্থ: " + e.message);
+            }
+          };
+
+          stockCtrl.append(lbl, inp, updBtn, delBtn);
+          left.append(titleEl, meta, det, stockCtrl);
+          row.appendChild(left);
+          listEl.appendChild(row);
+        });
+      });
+
+      unsubOrders = onSnapshot(collection(db, "orders"), (snap) => {
+        const ordEl = document.getElementById("adminOrdersList");
+        if (!ordEl) return;
+        ordEl.innerHTML = "";
+
+        if (snap.empty) {
+          ordEl.textContent = "এখনো কোনো অর্ডার আসেনি।";
+          return;
+        }
+
+        snap.docs.forEach(d => {
+          const o = d.data();
+          const id = d.id;
+
+          const row = document.createElement("div");
+          row.className = "item-row";
+
+          const info = document.createElement("div");
+          info.style.flex = "1";
+
+          const head = document.createElement("div");
+          head.style.fontWeight = "800";
+          head.style.fontSize = "13.5px";
+          head.textContent = `Order #${id.slice(0, 8).toUpperCase()} — ${o.customerName || ""} (${o.phone || ""})`;
+
+          const addr = document.createElement("div");
+          addr.style.fontSize = "12px";
+          addr.style.color = "#444";
+          addr.style.marginTop = "2px";
+          addr.textContent = `Address: ${o.address || ""} • Pay: ${o.paymentMethod || "COD"} ${o.trxId ? "| TrxID: " + o.trxId : ""}`;
+
+          const itemsTxt = document.createElement("div");
+          itemsTxt.style.fontSize = "12px";
+          itemsTxt.style.marginTop = "4px";
+          itemsTxt.textContent = "Items: " + (o.items || []).map(i => `${i.title} x${i.qty}`).join(", ") + ` | Total: ${formatBDT(o.totalAmount)}`;
+
+          const statusWrap = document.createElement("div");
+          statusWrap.className = "stock-inline";
+
+          const sel = document.createElement("select");
+          sel.className = "form-control";
+          sel.style.width = "auto";
+          sel.style.padding = "5px 8px";
+          sel.style.fontSize = "12px";
+          ["Pending", "Confirmed", "Shipped", "Delivered"].forEach(st => {
+            const opt = document.createElement("option");
+            opt.value = st;
+            opt.textContent = st;
+            if ((o.status || "Pending") === st) opt.selected = true;
+            sel.appendChild(opt);
+          });
+
+          const saveStBtn = document.createElement("button");
+          saveStBtn.className = "btn btn-primary btn-sm";
+          saveStBtn.textContent = "Save Status";
+          saveStBtn.onclick = async () => {
+            try {
+              await updateDoc(doc(db, "orders", id), { status: sel.value });
+              showToast(`অর্ডার স্ট্যাটাস "${sel.value}" করা হয়েছে`);
+            } catch (e) {
+              showToast("স্ট্যাটাস আপডেট ব্যর্থ: " + e.message);
+            }
+          };
+
+          statusWrap.append(sel, saveStBtn);
+          info.append(head, addr, itemsTxt, statusWrap);
+          row.appendChild(info);
+          ordEl.appendChild(row);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
