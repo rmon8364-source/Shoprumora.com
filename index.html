@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shoprumora.com — Official Store</title>
+  <title>Shoprumora.com — Official Storefront</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --primary: #9e0b28;
-      --primary-dark: #76051c;
-      --bg: #f4f0ea;
+      --primary-dark: #74051b;
+      --bg: #f3efe9;
       --card: #ffffff;
       --text: #181818;
       --muted: #666666;
-      --border: #e5ded3;
+      --border: #e4ddd2;
       --success: #15803d;
       --success-bg: #dcfce7;
       --danger: #dc2626;
@@ -30,7 +30,7 @@
       padding-bottom: 64px;
     }
 
-    /* Header */
+    /* Top Header */
     .header {
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: #fff;
@@ -38,14 +38,15 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.14);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14);
     }
     .header-inner {
-      max-width: 980px;
+      max-width: 1000px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 10px;
     }
     .brand-btn {
@@ -60,10 +61,10 @@
       cursor: pointer;
       user-select: none;
     }
-    .header-nav { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
+    .header-nav { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
     .nav-btn {
-      background: rgba(255,255,255,0.15);
-      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: #fff;
       padding: 6px 11px;
       border-radius: 9px;
@@ -73,11 +74,11 @@
     }
     .nav-btn.active { background: #fff; color: var(--primary); }
 
-    .container { max-width: 980px; margin: 16px auto; padding: 0 12px; }
+    .container { max-width: 1000px; margin: 16px auto; padding: 0 12px; }
 
     /* Hero Banner */
     .hero {
-      background: linear-gradient(135deg, #22181a, #4d0d1b);
+      background: linear-gradient(135deg, #211618, #520d1c);
       color: #fff;
       border-radius: 18px;
       padding: 20px 18px;
@@ -86,7 +87,7 @@
     }
     .hero-badge {
       display: inline-block;
-      background: rgba(255,255,255,0.14);
+      background: rgba(255, 255, 255, 0.14);
       padding: 4px 10px;
       border-radius: 999px;
       font-size: 11px;
@@ -94,7 +95,7 @@
       margin-bottom: 8px;
     }
     .hero h1 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
-    .hero p { font-size: 13px; color: #f3e8ea; line-height: 1.5; margin-bottom: 12px; }
+    .hero p { font-size: 13px; color: #f3e8ea; line-height: 1.55; margin-bottom: 12px; }
     .hero-cta {
       background: #fff;
       color: var(--primary);
@@ -106,7 +107,6 @@
       cursor: pointer;
     }
 
-    /* Views */
     .view-sec { display: none; }
     .view-sec.active { display: block; }
 
@@ -120,7 +120,6 @@
     }
     h2 { font-size: 16.5px; font-weight: 800; margin-bottom: 12px; }
 
-    /* Search & Filter */
     .search-bar {
       width: 100%;
       border: 1px solid #d6cec2;
@@ -150,10 +149,10 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 8px;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
     }
     .prod-media {
-      height: 124px;
+      height: 126px;
       border-radius: 12px;
       background: #f8f5f0;
       display: flex;
@@ -189,7 +188,7 @@
     .btn-sm { padding: 6px 10px; font-size: 11.5px; }
 
     /* Profile Header with Name + Email Side-by-Side */
-    .profile-top-bar {
+    .profile-banner {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -201,46 +200,22 @@
       border: 1px solid var(--border);
       margin-bottom: 14px;
     }
-    .profile-identity {
+    .profile-meta-pair {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
     }
-    .profile-name-badge {
-      font-size: 15.5px;
-      font-weight: 800;
-      color: var(--text);
-    }
-    .profile-email-pill {
+    .profile-name-txt { font-size: 15.5px; font-weight: 800; color: var(--text); }
+    .profile-email-badge {
       background: #fff;
       border: 1px solid var(--border);
-      padding: 5px 11px;
+      padding: 5px 12px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
       color: var(--primary);
     }
-
-    .profile-menu-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    @media (max-width: 560px) { .profile-menu-grid { grid-template-columns: 1fr; } }
-    .menu-tile {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      background: #fcfaf7;
-      cursor: pointer;
-      text-align: left;
-      transition: border-color 0.15s ease;
-    }
-    .menu-tile:hover { border-color: var(--primary); }
-    .menu-tile-title { font-size: 13.5px; font-weight: 800; }
-    .menu-tile-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
 
     .form-group { margin-bottom: 10px; }
     .form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #333; }
@@ -265,15 +240,50 @@
       line-height: 1.5;
     }
 
-    .policy-box {
+    /* Bottom Conditions & Policy Boxes */
+    .bottom-policies-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (min-width: 720px) {
+      .bottom-policies-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .condition-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .condition-box h3 {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--primary);
+    }
+    .condition-text {
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: #333;
+      white-space: pre-line;
+    }
+
+    .links-strip-box {
       background: #faf7f2;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px;
       font-size: 12.5px;
       line-height: 1.6;
-      white-space: pre-line;
-      margin-bottom: 10px;
+      margin-top: 10px;
+    }
+    .links-strip-box a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: underline;
+      word-break: break-all;
     }
 
     .danger-zone {
@@ -281,14 +291,14 @@
       background: #fff5f5;
       border-radius: 14px;
       padding: 14px;
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
     /* Modal */
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.58);
+      background: rgba(0, 0, 0, 0.58);
       display: none;
       align-items: center;
       justify-content: center;
@@ -347,35 +357,35 @@
       <div class="hero">
         <div class="hero-badge" id="heroBadge">✨ SHOPRUMORA OFFICIAL</div>
         <h1 id="heroTitle">Shoprumora.com</h1>
-        <p id="heroSub">Trusted online shopping experience with live stock & instant order tracking.</p>
-        <button class="hero-cta" id="heroCta" onclick="document.getElementById('prodSearch').focus()">প্রোডাক্ট দেখুন →</button>
+        <p id="heroSub">Trusted online shopping experience with live stock, clear terms, and fast order updates.</p>
+        <button class="hero-cta" id="heroCta" onclick="document.getElementById('prodSearch').focus()">প্রোডাক্ট দেখুন • Explore Products →</button>
       </div>
 
-      <input type="text" class="search-bar" id="prodSearch" placeholder="প্রোডাক্ট বা ক্যাটাগরি খুঁজুন..." />
+      <input type="text" class="search-bar" id="prodSearch" placeholder="প্রোডাক্ট বা ক্যাটাগরি খুঁজুন • Search products or category..." />
       <div class="products-grid" id="shopProductsGrid">Loading products...</div>
     </section>
 
     <!-- CART VIEW -->
     <section class="view-sec" id="view-cart">
       <div class="card">
-        <h2>🛒 Shopping Cart</h2>
-        <div id="cartItemsWrap">আপনার কার্ট খালি।</div>
+        <h2>🛒 Shopping Cart • কার্ট</h2>
+        <div id="cartItemsWrap">আপনার কার্ট খালি • Your cart is empty.</div>
         <div id="checkoutBox" style="display:none;margin-top:14px;border-top:1px solid var(--border);padding-top:12px;">
-          <div style="font-size:15px;font-weight:800;margin-bottom:10px;">Total: <span id="cartTotalText">৳0</span></div>
+          <div style="font-size:15px;font-weight:800;margin-bottom:10px;">Total • মোট: <span id="cartTotalText">৳0</span></div>
           <div class="form-group">
-            <label>Full Name</label>
+            <label>Full Name • পূর্ণ নাম</label>
             <input type="text" class="form-control" id="ordName" placeholder="আপনার পূর্ণ নাম" />
           </div>
           <div class="form-group">
-            <label>Phone Number</label>
+            <label>Phone Number • মোবাইল নম্বর</label>
             <input type="text" class="form-control" id="ordPhone" placeholder="01XXXXXXXXX" />
           </div>
           <div class="form-group">
-            <label>Delivery Address</label>
+            <label>Delivery Address • ডেলিভারি ঠিকানা</label>
             <input type="text" class="form-control" id="ordAddress" placeholder="সম্পূর্ণ ঠিকানা" />
           </div>
           <div class="form-group">
-            <label>Payment Method</label>
+            <label>Payment Method • পেমেন্ট মাধ্যম</label>
             <select class="form-control" id="ordPayment">
               <option value="Cash on Delivery">Cash on Delivery</option>
               <option value="bKash">bKash</option>
@@ -384,11 +394,11 @@
             </select>
           </div>
           <div class="form-group">
-            <label>Transaction ID (যদি মোবাইল ব্যাংকিং হয়)</label>
-            <input type="text" class="form-control" id="ordTrx" placeholder="TrxID (ঐচ্ছিক)" />
+            <label>Transaction ID • TrxID (ঐচ্ছিক)</label>
+            <input type="text" class="form-control" id="ordTrx" placeholder="TrxID" />
           </div>
-          <div id="paymentInfoHint" class="policy-box" style="display:none;"></div>
-          <button class="btn btn-primary" style="width:100%;" id="placeOrderBtn">Place Order</button>
+          <div id="paymentInfoHint" class="links-strip-box" style="display:none;margin-bottom:10px;"></div>
+          <button class="btn btn-primary" style="width:100%;" id="placeOrderBtn">Place Order • অর্ডার সম্পন্ন করুন</button>
         </div>
       </div>
     </section>
@@ -396,18 +406,31 @@
     <!-- ORDERS VIEW -->
     <section class="view-sec" id="view-orders">
       <div class="card">
-        <h2>📦 My Orders</h2>
-        <div id="myOrdersWrap">অর্ডার দেখতে অ্যাকাউন্টে লগইন করুন।</div>
+        <h2>📦 My Orders • আমার অর্ডারসমূহ</h2>
+        <div id="myOrdersWrap">অর্ডার দেখতে অ্যাকাউন্টে লগইন করুন • Sign in to view orders.</div>
       </div>
     </section>
 
     <!-- PROFILE VIEW -->
     <section class="view-sec" id="view-profile">
-      <div class="card" id="profileRoot">Loading...</div>
+      <div class="card" id="profileRoot">Loading profile...</div>
     </section>
+
+    <!-- BOTTOM TERMS & CONDITIONS + PRIVACY BOXES -->
+    <div class="bottom-policies-grid" id="bottomPoliciesWrap">
+      <div class="condition-box">
+        <h3>📜 Terms & Conditions • শর্তাবলি</h3>
+        <div class="condition-text" id="bottomTermsText">স্টোরের শর্তাবলি অ্যাডমিন প্যানেল থেকে সেট করা হলে এখানে দেখাবে।</div>
+      </div>
+      <div class="condition-box">
+        <h3>🔒 Privacy & Return Policy • নীতিমালা ও লিংক</h3>
+        <div class="condition-text" id="bottomPrivacyText">প্রাইভেসি ও রিটার্ন নীতি অ্যাডমিন প্যানেল থেকে সেট করা হলে এখানে দেখাবে।</div>
+        <div class="links-strip-box" id="bottomDynamicLinks" style="display:none;"></div>
+      </div>
+    </div>
   </div>
 
-  <!-- MODAL FOR PRODUCT / TERMS / PRIVACY -->
+  <!-- MODAL -->
   <div class="modal-bg" id="infoModal" onclick="if(event.target===this)closeInfoModal()">
     <div class="modal-card" id="infoModalBody"></div>
   </div>
@@ -427,8 +450,6 @@
       doc,
       getDoc,
       setDoc,
-      addDoc,
-      updateDoc,
       deleteDoc,
       onSnapshot,
       serverTimestamp,
@@ -469,6 +490,14 @@
       return "৳" + Number(n || 0).toLocaleString("en-IN");
     }
 
+    function renderLinkOrText(label, val) {
+      if (!val) return "";
+      if (/^https?:\/\//i.test(val)) {
+        return `<div><strong>${label}:</strong> <a href="${val}" target="_blank" rel="noopener">${val}</a></div>`;
+      }
+      return `<div><strong>${label}:</strong> ${val}</div>`;
+    }
+
     window.closeInfoModal = () => document.getElementById("infoModal").classList.remove("open");
 
     window.switchUserView = function(viewName) {
@@ -478,7 +507,7 @@
       if (viewName === "profile") renderProfileView();
     };
 
-    // Secret 5-tap on logo -> portal-gate.html
+    // 5 taps on logo -> portal-gate.html
     document.getElementById("logoTapBtn").onclick = () => {
       logoTapCount++;
       clearTimeout(window._lt);
@@ -489,7 +518,7 @@
       }
     };
 
-    // Load dynamic store settings (NO hardcoded phone numbers)
+    // Dynamic Settings Listener (No hardcoded phone numbers)
     onSnapshot(doc(db, "settings", "store"), (snap) => {
       storeSettings = snap.exists() ? snap.data() : {};
       if (storeSettings.headerIcon) document.getElementById("hdrIcon").textContent = storeSettings.headerIcon;
@@ -498,7 +527,33 @@
       if (storeSettings.heroTitle) document.getElementById("heroTitle").textContent = storeSettings.heroTitle;
       if (storeSettings.heroSub) document.getElementById("heroSub").textContent = storeSettings.heroSub;
       if (storeSettings.heroCta) document.getElementById("heroCta").textContent = storeSettings.heroCta;
+
+      if (storeSettings.termsText) {
+        document.getElementById("bottomTermsText").textContent = storeSettings.termsText;
+      }
+      if (storeSettings.privacyText) {
+        document.getElementById("bottomPrivacyText").textContent = storeSettings.privacyText;
+      }
+
+      const dynLines = [
+        renderLinkOrText("bKash", storeSettings.bkashNumber),
+        renderLinkOrText("Nagad", storeSettings.nagadNumber),
+        renderLinkOrText("Rocket", storeSettings.rocketNumber),
+        renderLinkOrText("WhatsApp", storeSettings.whatsappNumber),
+        renderLinkOrText("Live Chat", storeSettings.liveChatUrl),
+        renderLinkOrText("Support", storeSettings.supportPhone)
+      ].filter(Boolean);
+
+      const dynBox = document.getElementById("bottomDynamicLinks");
+      if (dynLines.length) {
+        dynBox.style.display = "block";
+        dynBox.innerHTML = dynLines.join("");
+      } else {
+        dynBox.style.display = "none";
+      }
+
       updatePaymentHint();
+      if (currentUser) renderProfileView();
     });
 
     function updatePaymentHint() {
@@ -512,7 +567,7 @@
 
       if (val) {
         hint.style.display = "block";
-        hint.textContent = `${method} Info: ${val}`;
+        hint.innerHTML = renderLinkOrText(method, val);
       } else {
         hint.style.display = "none";
       }
@@ -540,7 +595,7 @@
       grid.innerHTML = "";
       if (!list.length) {
         grid.style.gridTemplateColumns = "1fr";
-        grid.textContent = "কোনো প্রোডাক্ট পাওয়া যায়নি।";
+        grid.textContent = "কোনো প্রোডাক্ট পাওয়া যায়নি • No products found.";
         return;
       }
       grid.style.gridTemplateColumns = "";
@@ -594,7 +649,7 @@
         addBtn.className = "btn btn-primary";
         addBtn.style.width = "100%";
         addBtn.disabled = stock <= 0;
-        addBtn.textContent = stock > 0 ? "Add to Cart" : "Stock Out";
+        addBtn.textContent = stock > 0 ? "Add to Cart • কার্টে নিন" : "Stock Out";
         addBtn.onclick = () => addToCart(p);
 
         const bodyWrap = document.createElement("div");
@@ -611,7 +666,7 @@
         <h3 style="font-size:17px;font-weight:800;margin-bottom:8px;">${p.title || "Product"}</h3>
         <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Category: ${p.category || "General"} • ${stock > 0 ? `In Stock (${stock})` : "Out of Stock"}</div>
         <div style="font-size:16px;font-weight:800;color:var(--primary);margin-bottom:10px;">${formatBDT(p.price)}</div>
-        <div class="policy-box">${p.details || "বিস্তারিত বিবরণ নেই।"}</div>
+        <div class="list-box">${p.details || "বিস্তারিত বিবরণ নেই • No extra details provided."}</div>
         <button class="btn btn-primary" style="width:100%;" onclick="closeInfoModal()">Close</button>
       `;
       document.getElementById("infoModal").classList.add("open");
@@ -628,7 +683,7 @@
 
       localStorage.setItem("srm_cart_v1", JSON.stringify(cart));
       updateCartBadge();
-      showToast("কার্টে যুক্ত হয়েছে");
+      showToast("কার্টে যুক্ত হয়েছে • Added to cart");
     }
 
     function updateCartBadge() {
@@ -641,7 +696,7 @@
       const wrap = document.getElementById("cartItemsWrap");
       const checkoutBox = document.getElementById("checkoutBox");
       if (!cart.length) {
-        wrap.innerHTML = "<p style='font-size:13px;color:#666;'>আপনার কার্ট খালি।</p>";
+        wrap.innerHTML = "<p style='font-size:13px;color:#666;'>আপনার কার্ট খালি • Your cart is empty.</p>";
         checkoutBox.style.display = "none";
         return;
       }
@@ -757,14 +812,14 @@
       }
     };
 
-    // Auth & User Profile
+    // Auth & Orders
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
       if (unsubMyOrders) { unsubMyOrders(); unsubMyOrders = null; }
 
       if (!user) {
         currentUserProfile = null;
-        document.getElementById("myOrdersWrap").innerHTML = "<p style='font-size:13px;color:#666;'>অর্ডার দেখতে প্রোফাইলে গিয়ে লগইন করুন।</p>";
+        document.getElementById("myOrdersWrap").innerHTML = "<p style='font-size:13px;color:#666;'>অর্ডার দেখতে প্রোফাইলে গিয়ে লগইন করুন • Sign in from Profile to see orders.</p>";
         renderProfileView();
         return;
       }
@@ -783,7 +838,7 @@
 
         const wrap = document.getElementById("myOrdersWrap");
         if (!mine.length) {
-          wrap.innerHTML = "<p style='font-size:13px;color:#666;'>আপনার কোনো অর্ডার নেই।</p>";
+          wrap.innerHTML = "<p style='font-size:13px;color:#666;'>আপনার কোনো অর্ডার নেই • No orders yet.</p>";
           return;
         }
         wrap.innerHTML = "";
@@ -804,59 +859,42 @@
       });
     });
 
-    function openPolicyModal(title, content) {
-      const modalBody = document.getElementById("infoModalBody");
-      modalBody.innerHTML = `
-        <h3 style="font-size:16.5px;font-weight:800;margin-bottom:10px;">${title}</h3>
-        <div class="policy-box">${content || "কোনো তথ্য সেট করা হয়নি।"}</div>
-        <button class="btn btn-primary" style="width:100%;" onclick="closeInfoModal()">Close</button>
-      `;
-      document.getElementById("infoModal").classList.add("open");
-    }
-
     function renderProfileView() {
       const root = document.getElementById("profileRoot");
 
       if (!currentUser) {
         root.innerHTML = `
-          <h2>👤 Account Sign In / Sign Up</h2>
+          <h2>👤 Account Sign In / Sign Up • লগইন বা রেজিস্টার</h2>
           <div class="form-group">
-            <label>Full Name (সাইন আপের জন্য)</label>
+            <label>Full Name • পূর্ণ নাম (Sign Up)</label>
             <input type="text" class="form-control" id="authName" placeholder="আপনার নাম" />
           </div>
           <div class="form-group">
-            <label>Phone Number (সাইন আপের জন্য)</label>
+            <label>Phone Number • মোবাইল নম্বর (Sign Up)</label>
             <input type="text" class="form-control" id="authPhone" placeholder="01XXXXXXXXX" />
           </div>
           <div class="form-group">
-            <label>Email Address</label>
+            <label>Email Address • ইমেইল</label>
             <input type="email" class="form-control" id="authEmail" placeholder="you@example.com" />
           </div>
           <div class="form-group">
-            <label>Password</label>
+            <label>Password • পাসওয়ার্ড</label>
             <input type="password" class="form-control" id="authPass" placeholder="********" />
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
-            <button class="btn btn-primary" style="flex:1;" id="btnSignIn">Sign In</button>
-            <button class="btn btn-outline" style="flex:1;" id="btnSignUp">Create Account</button>
-          </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-outline btn-sm" id="guestTermsBtn">Terms & Conditions</button>
-            <button class="btn btn-outline btn-sm" id="guestPrivacyBtn">Privacy & Return Policy</button>
+            <button class="btn btn-primary" style="flex:1;" id="btnSignIn">Sign In • লগইন</button>
+            <button class="btn btn-outline" style="flex:1;" id="btnSignUp">Create Account • অ্যাকাউন্ট খুলুন</button>
           </div>
         `;
-
-        document.getElementById("guestTermsBtn").onclick = () => openPolicyModal("Terms & Conditions", storeSettings.termsText);
-        document.getElementById("guestPrivacyBtn").onclick = () => openPolicyModal("Privacy & Return Policy", storeSettings.privacyText);
 
         document.getElementById("btnSignIn").onclick = async () => {
           const em = (document.getElementById("authEmail").value || "").trim();
           const pw = document.getElementById("authPass").value || "";
           try {
             await signInWithEmailAndPassword(auth, em, pw);
-            showToast("লগইন সফল হয়েছে");
+            showToast("লগইন সফল হয়েছে • Signed in");
           } catch (err) {
-            showToast("লগইন ব্যর্থ হয়েছে।");
+            showToast("লগইন ব্যর্থ হয়েছে • Sign in failed");
           }
         };
 
@@ -876,9 +914,9 @@
               email: em,
               createdAt: serverTimestamp()
             });
-            showToast("অ্যাকাউন্ট তৈরি হয়েছে!");
+            showToast("অ্যাকাউন্ট তৈরি হয়েছে • Account created");
           } catch (err) {
-            showToast("অ্যাকাউন্ট তৈরি করা যায়নি।");
+            showToast("অ্যাকাউন্ট তৈরি করা যায়নি");
           }
         };
         return;
@@ -888,74 +926,44 @@
       const displayEmail = currentUser.email || currentUserProfile?.email || "-";
       const displayPhone = currentUserProfile?.phone || "-";
 
-      const linksHtml = [];
-      if (storeSettings.whatsappNumber) linksHtml.push(`<div><strong>WhatsApp:</strong> ${storeSettings.whatsappNumber}</div>`);
-      if (storeSettings.liveChatUrl) linksHtml.push(`<div><strong>Live Chat:</strong> <a href="${storeSettings.liveChatUrl}" target="_blank" rel="noopener">Open Link</a></div>`);
-      if (storeSettings.supportPhone) linksHtml.push(`<div><strong>Support:</strong> ${storeSettings.supportPhone}</div>`);
+      const contactLines = [
+        renderLinkOrText("WhatsApp", storeSettings.whatsappNumber),
+        renderLinkOrText("Live Chat", storeSettings.liveChatUrl),
+        renderLinkOrText("Support", storeSettings.supportPhone)
+      ].filter(Boolean);
 
       root.innerHTML = `
-        <div class="profile-top-bar">
-          <div class="profile-identity">
-            <span class="profile-name-badge">👤 ${displayName}</span>
-            <span class="profile-email-pill">✉️ ${displayEmail}</span>
+        <div class="profile-banner">
+          <div class="profile-meta-pair">
+            <span class="profile-name-txt">👤 ${displayName}</span>
+            <span class="profile-email-badge">✉️ ${displayEmail}</span>
           </div>
-          <button class="btn btn-outline btn-sm" id="btnSignOut">Sign Out</button>
+          <button class="btn btn-outline btn-sm" id="btnSignOut">Logout / Sign Out • লগআউট</button>
         </div>
 
-        <div class="profile-menu-grid">
-          <button class="menu-tile" type="button" id="tileTerms">
-            <div class="menu-tile-title">📜 Terms & Conditions</div>
-            <div class="menu-tile-sub">স্টোরের শর্তাবলি পড়ুন</div>
-          </button>
-          <button class="menu-tile" type="button" id="tilePrivacy">
-            <div class="menu-tile-title">🔒 Privacy & Return Policy</div>
-            <div class="menu-tile-sub">প্রাইভেসি ও রিটার্ন নীতি</div>
-          </button>
-          <button class="menu-tile" type="button" id="tileMyOrders">
-            <div class="menu-tile-title">📦 My Orders</div>
-            <div class="menu-tile-sub">আপনার অর্ডার স্ট্যাটাস দেখুন</div>
-          </button>
-          <button class="menu-tile" type="button" id="tileSupport">
-            <div class="menu-tile-title">💬 Support & Links</div>
-            <div class="menu-tile-sub">সাপোর্ট ও চ্যাট লিংক</div>
-          </button>
+        <div class="form-group">
+          <label>Full Name • পূর্ণ নাম</label>
+          <input type="text" class="form-control" id="profNameInp" value="${displayName}" />
         </div>
-
-        <div class="card" style="padding:14px;margin-bottom:12px;">
-          <h2>Update Profile Info</h2>
-          <div class="form-group">
-            <label>Full Name</label>
-            <input type="text" class="form-control" id="profNameInp" value="${displayName}" />
-          </div>
-          <div class="form-group">
-            <label>Phone Number</label>
-            <input type="text" class="form-control" id="profPhoneInp" value="${displayPhone === "-" ? "" : displayPhone}" />
-          </div>
-          <button class="btn btn-primary" id="saveProfBtn">Save Profile</button>
+        <div class="form-group">
+          <label>Phone Number • মোবাইল নম্বর</label>
+          <input type="text" class="form-control" id="profPhoneInp" value="${displayPhone === "-" ? "" : displayPhone}" />
         </div>
+        <button class="btn btn-primary" id="saveProfBtn">Save Profile • প্রোফাইল সেভ করুন</button>
 
-        ${linksHtml.length ? `<div class="policy-box">${linksHtml.join("")}</div>` : ""}
+        ${contactLines.length ? `<div class="links-strip-box">${contactLines.join("")}</div>` : ""}
 
         <div class="danger-zone">
-          <div style="font-size:13.5px;font-weight:800;color:var(--danger);margin-bottom:4px;">⚠️ Delete Account</div>
+          <div style="font-size:13.5px;font-weight:800;color:var(--danger);margin-bottom:4px;">⚠️ Delete Account • অ্যাকাউন্ট ডিলিট</div>
           <p style="font-size:12px;color:#555;margin-bottom:8px;">
             অ্যাকাউন্ট ডেটা মুছে ফেলতে নিচে <strong>DELETE</strong> লিখে ডিলিট বাটনে ক্লিক করুন।
           </p>
-          <input type="text" class="form-control" id="userSelfDelInp" placeholder="Type DELETE" style="margin-bottom:8px;" />
-          <button class="btn btn-danger" id="userSelfDelBtn">Delete My Account</button>
+          <input type="text" class="form-control" id="userSelfDelInp" placeholder="Type DELETE to confirm" style="margin-bottom:8px;" />
+          <button class="btn btn-danger" id="userSelfDelBtn">Delete Account • অ্যাকাউন্ট মুছুন</button>
         </div>
       `;
 
-      document.getElementById("btnSignOut").onclick = () => signOut(auth).then(() => showToast("Signed out"));
-      document.getElementById("tileTerms").onclick = () => openPolicyModal("Terms & Conditions", storeSettings.termsText);
-      document.getElementById("tilePrivacy").onclick = () => openPolicyModal("Privacy & Return Policy", storeSettings.privacyText);
-      document.getElementById("tileMyOrders").onclick = () => switchUserView("orders");
-      document.getElementById("tileSupport").onclick = () => {
-        const info = linksHtml.length
-          ? linksHtml.map(x => x.replace(/<[^>]+>/g, "")).join("\n")
-          : "কোনো সাপোর্ট নম্বর বা লিংক সেট করা হয়নি।";
-        openPolicyModal("Support & Links", info);
-      };
+      document.getElementById("btnSignOut").onclick = () => signOut(auth).then(() => showToast("Logged out"));
 
       document.getElementById("saveProfBtn").onclick = async () => {
         const newName = (document.getElementById("profNameInp").value || "").trim() || "User";
