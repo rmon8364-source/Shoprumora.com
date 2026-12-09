@@ -3,18 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Panel — Shoprumora.com</title>
+  <title>Control Panel — Shoprumora</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --primary: #9e0b28;
-      --primary-dark: #78061c;
       --bg: #f5f2ed;
       --card: #ffffff;
       --text: #181818;
-      --muted: #666666;
       --border: #e5ded3;
       --success: #15803d;
       --success-bg: #dcfce7;
@@ -48,7 +46,23 @@
       padding: 6px 10px;
       border-radius: 8px;
     }
-    .container { max-width: 780px; margin: 16px auto; padding: 0 12px; }
+    .container { max-width: 840px; margin: 16px auto; padding: 0 12px; }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-num { font-size: 20px; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 11.5px; color: #555; font-weight: 700; }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -59,7 +73,7 @@
     }
     h2 { font-size: 17px; font-weight: 800; margin-bottom: 12px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    @media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .grid-2, .stats-row { grid-template-columns: 1fr; } }
     .form-group { margin-bottom: 10px; }
     .form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #333; }
     .form-control {
@@ -72,7 +86,7 @@
       font-family: inherit;
       background: #fff;
     }
-    textarea.form-control { min-height: 76px; resize: vertical; }
+    textarea.form-control { min-height: 70px; resize: vertical; }
     .btn {
       border: none;
       border-radius: 9px;
@@ -86,21 +100,24 @@
     .btn-danger { background: var(--danger-bg); color: var(--danger); }
     .btn-sm { padding: 6px 10px; font-size: 11.5px; }
 
-    .item-row {
+    .orders-box-grid, .users-box-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 600px) { .orders-box-grid, .users-box-grid { grid-template-columns: 1fr; } }
+
+    .item-row, .order-box-card, .user-box-card {
       border: 1px solid var(--border);
       border-radius: 11px;
       padding: 12px;
-      margin-bottom: 10px;
       background: #fcfaf7;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      margin-bottom: 10px;
     }
-    .stock-inline { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+    .order-box-card, .user-box-card { margin-bottom: 0; font-size: 12px; line-height: 1.5; }
+    .stock-inline { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .stock-input {
-      width: 76px;
+      width: 78px;
       border: 1px solid #ccc4b8;
       border-radius: 7px;
       padding: 5px 8px;
@@ -109,6 +126,7 @@
     }
     .badge-ok { background: var(--success-bg); color: var(--success); padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
     .badge-out { background: var(--danger-bg); color: var(--danger); padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+
     .toast {
       position: fixed;
       top: 68px;
@@ -130,7 +148,7 @@
   <div class="toast" id="toast"></div>
 
   <header class="topbar">
-    <div style="font-weight:800;font-size:16px;">🛡️ Shoprumora Admin</div>
+    <div style="font-weight:800;font-size:16px;">🛡️ Store Control</div>
     <div style="display:flex;gap:8px;align-items:center;">
       <a href="index.html">Store View</a>
       <button class="btn btn-sm" id="logoutBtn" style="background:#fff;color:var(--primary);display:none;">Logout</button>
@@ -153,12 +171,17 @@
       onSnapshot,
       addDoc,
       doc,
+      setDoc,
       updateDoc,
       deleteDoc,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const ADMIN_UID = "X2Iy9zxKmYQglNlzdLTFg1iwK7G3";
+
+    if (sessionStorage.getItem("srm_gate_ok") !== "1") {
+      window.location.replace("portal-gate.html");
+    }
 
     const firebaseConfig = {
       apiKey: "AIzaSyDZOObJ-kW9IboURlRnRo-hG9cvt_5FBmM",
@@ -174,8 +197,11 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
+    let unsubSettings = null;
     let unsubProducts = null;
     let unsubOrders = null;
+    let unsubUsers = null;
+    let editingProductId = null;
 
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -191,8 +217,7 @@
 
     onAuthStateChanged(auth, (user) => {
       const logoutBtn = document.getElementById("logoutBtn");
-      if (unsubProducts) { unsubProducts(); unsubProducts = null; }
-      if (unsubOrders) { unsubOrders(); unsubOrders = null; }
+      [unsubSettings, unsubProducts, unsubOrders, unsubUsers].forEach(fn => { if (fn) fn(); });
 
       if (!user) {
         logoutBtn.style.display = "none";
@@ -205,8 +230,7 @@
         document.getElementById("appRoot").innerHTML = `
           <div class="card" style="text-align:center;">
             <h2>Access Denied</h2>
-            <p style="font-size:13px;color:#555;margin:8px 0;">এই অ্যাকাউন্টটি অ্যাডমিন হিসেবে অনুমোদিত নয়।</p>
-            <p style="font-size:11.5px;color:#888;">UID: ${user.uid}</p>
+            <p style="font-size:13px;color:#555;margin-top:6px;">এই অ্যাকাউন্টটি অ্যাডমিন হিসেবে অনুমোদিত নয়।</p>
           </div>
         `;
         return;
@@ -224,7 +248,7 @@
     function renderAdminLogin() {
       document.getElementById("appRoot").innerHTML = `
         <div class="card" style="max-width:420px;margin:28px auto;">
-          <h2>Admin Login</h2>
+          <h2>Admin Sign In</h2>
           <div class="form-group">
             <label>Admin Email</label>
             <input type="email" class="form-control" id="admEmail" placeholder="admin@example.com" />
@@ -233,7 +257,7 @@
             <label>Password</label>
             <input type="password" class="form-control" id="admPass" placeholder="********" />
           </div>
-          <button class="btn btn-primary" style="width:100%;" id="admLoginBtn">Login to Admin Panel</button>
+          <button class="btn btn-primary" style="width:100%;" id="admLoginBtn">Sign In</button>
         </div>
       `;
 
@@ -242,26 +266,50 @@
         const pw = document.getElementById("admPass").value || "";
         try {
           await signInWithEmailAndPassword(auth, em, pw);
-          showToast("Admin লগইন সফল হয়েছে");
+          showToast("লগইন সফল হয়েছে");
         } catch (err) {
-          showToast("লগইন ব্যর্থ: " + err.message);
+          showToast("লগইন ব্যর্থ। ইমেইল ও পাসওয়ার্ড যাচাই করুন।");
         }
       };
     }
 
+    function clearProductForm() {
+      editingProductId = null;
+      ["pTitle", "pCat", "pPrice", "pOldPrice", "pStock", "pImgOrEmoji", "pDetails"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      const btn = document.getElementById("addProdBtn");
+      if (btn) btn.textContent = "Save Product";
+    }
+
     function renderAdminDashboard(adminEmail) {
       document.getElementById("appRoot").innerHTML = `
-        <div class="card">
-          <div style="font-size:12px;color:#666;">Logged in as: <strong>${adminEmail || "Admin"}</strong></div>
-          <div style="font-size:11.5px;color:#666;margin-top:2px;">Admin UID: <code>${ADMIN_UID}</code></div>
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-num" id="statProducts">0</div>
+            <div class="stat-lbl">Total Products</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statOrders">0</div>
+            <div class="stat-lbl">Total Orders</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statUsers">0</div>
+            <div class="stat-lbl">Total Users</div>
+          </div>
         </div>
 
         <div class="card">
-          <h2>➕ Add New Product & Stock</h2>
+          <div style="font-size:12px;color:#666;">Logged in: <strong>${adminEmail || "Admin"}</strong> • UID: <code>${ADMIN_UID}</code></div>
+        </div>
+
+        <div class="card">
+          <h2>➕ Add / Edit Product & Stock</h2>
           <div class="grid-2">
             <div class="form-group">
               <label>Product Title</label>
-              <input type="text" class="form-control" id="pTitle" placeholder="যেমন: Wireless Earbuds" />
+              <input type="text" class="form-control" id="pTitle" placeholder="প্রোডাক্টের নাম" />
             </div>
             <div class="form-group">
               <label>Category</label>
@@ -276,7 +324,7 @@
               <input type="number" class="form-control" id="pOldPrice" placeholder="1500" min="0" />
             </div>
             <div class="form-group">
-              <label>Stock Quantity (কতটি স্টক আছে)</label>
+              <label>Stock Quantity</label>
               <input type="number" class="form-control" id="pStock" placeholder="10" min="0" />
             </div>
             <div class="form-group">
@@ -285,10 +333,13 @@
             </div>
           </div>
           <div class="form-group">
-            <label>Product Details (বিস্তারিত বিবরণ)</label>
-            <textarea class="form-control" id="pDetails" placeholder="প্রোডাক্টের সাইজ, ফিচার, ওয়ারেন্টি বা স্পেসিফিকেশন লিখুন..."></textarea>
+            <label>Product Details</label>
+            <textarea class="form-control" id="pDetails" placeholder="বিস্তারিত বিবরণ লিখুন..."></textarea>
           </div>
-          <button class="btn btn-primary" id="addProdBtn">Save Product</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary" id="addProdBtn">Save Product</button>
+            <button class="btn btn-outline" id="cancelEditBtn" style="display:none;">Cancel Edit</button>
+          </div>
         </div>
 
         <div class="card">
@@ -297,10 +348,79 @@
         </div>
 
         <div class="card">
-          <h2>🧾 Customer Orders & Status Control</h2>
-          <div id="adminOrdersList">Loading...</div>
+          <h2>🧾 Orders Box (<span id="totalOrdersCount">0</span>)</h2>
+          <div id="adminOrdersGrid" class="orders-box-grid">Loading...</div>
+        </div>
+
+        <div class="card">
+          <h2>👥 Users Box (<span id="totalUsersCount">0</span>)</h2>
+          <div id="adminUsersGrid" class="users-box-grid">Loading...</div>
+        </div>
+
+        <div class="card">
+          <h2>💳 Payment, WhatsApp Chat, Banner & Terms Settings</h2>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>bKash Number</label>
+              <input type="text" class="form-control" id="setBkash" placeholder="017XXXXXXXX" />
+            </div>
+            <div class="form-group">
+              <label>Nagad Number</label>
+              <input type="text" class="form-control" id="setNagad" placeholder="018XXXXXXXX" />
+            </div>
+            <div class="form-group">
+              <label>Rocket Number</label>
+              <input type="text" class="form-control" id="setRocket" placeholder="019XXXXXXXX" />
+            </div>
+            <div class="form-group">
+              <label>Live Support Number</label>
+              <input type="text" class="form-control" id="setSupport" placeholder="01354744180" />
+            </div>
+            <div class="form-group">
+              <label>WhatsApp Number (01XXXXXXXXX)</label>
+              <input type="text" class="form-control" id="setWhatsapp" placeholder="017XXXXXXXX" />
+            </div>
+            <div class="form-group">
+              <label>Live Chat Link (https://...)</label>
+              <input type="text" class="form-control" id="setLiveChat" placeholder="https://m.me/... বা https://wa.me/..." />
+            </div>
+            <div class="form-group">
+              <label>Header Icon / Emoji</label>
+              <input type="text" class="form-control" id="setIcon" placeholder="🛍️" />
+            </div>
+            <div class="form-group">
+              <label>Banner Badge Text</label>
+              <input type="text" class="form-control" id="setHeroBadge" placeholder="✨ SHOPRUMORA OFFICIAL" />
+            </div>
+            <div class="form-group">
+              <label>Banner Heading</label>
+              <input type="text" class="form-control" id="setHeroTitle" placeholder="Shoprumora.com" />
+            </div>
+            <div class="form-group">
+              <label>Banner Button Text</label>
+              <input type="text" class="form-control" id="setHeroCta" placeholder="প্রোডাক্ট দেখুন →" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Banner Subtitle / Details</label>
+            <textarea class="form-control" id="setHeroSub" placeholder="ব্যানারের নিচে বিস্তারিত লেখা..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Terms & Conditions</label>
+            <textarea class="form-control" id="setTerms" placeholder="শর্তাবলি লিখুন..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Privacy & Return Policy</label>
+            <textarea class="form-control" id="setPrivacy" placeholder="প্রাইভেসি ও রিটার্ন নীতি লিখুন..."></textarea>
+          </div>
+          <button class="btn btn-primary" id="saveSettingsBtn">Save All Settings</button>
         </div>
       `;
+
+      document.getElementById("cancelEditBtn").onclick = () => {
+        clearProductForm();
+        document.getElementById("cancelEditBtn").style.display = "none";
+      };
 
       document.getElementById("addProdBtn").onclick = async () => {
         const title = (document.getElementById("pTitle").value || "").trim();
@@ -311,47 +431,83 @@
         const imgOrEmoji = (document.getElementById("pImgOrEmoji").value || "").trim();
         const details = (document.getElementById("pDetails").value || "").trim();
 
-        if (!title || price <= 0) {
-          return showToast("প্রোডাক্টের নাম এবং সঠিক দাম দিন");
-        }
-
+        if (!title || price <= 0) return showToast("প্রোডাক্টের নাম ও দাম দিন");
         const isUrl = /^https?:\/\//i.test(imgOrEmoji);
 
+        const payload = {
+          title, category, price, oldPrice, stock,
+          imageUrl: isUrl ? imgOrEmoji : "",
+          emoji: isUrl ? "🛍️" : (imgOrEmoji || "🛍️"),
+          details
+        };
+
         try {
-          await addDoc(collection(db, "products"), {
-            title,
-            category,
-            price,
-            oldPrice,
-            stock,
-            imageUrl: isUrl ? imgOrEmoji : "",
-            emoji: isUrl ? "🛍️" : (imgOrEmoji || "🛍️"),
-            details,
-            createdAt: serverTimestamp()
-          });
-          showToast("প্রোডাক্ট ও স্টক সেভ হয়েছে");
-          document.getElementById("pTitle").value = "";
-          document.getElementById("pPrice").value = "";
-          document.getElementById("pOldPrice").value = "";
-          document.getElementById("pStock").value = "";
-          document.getElementById("pImgOrEmoji").value = "";
-          document.getElementById("pDetails").value = "";
+          if (editingProductId) {
+            await updateDoc(doc(db, "products", editingProductId), payload);
+            showToast("প্রোডাক্ট আপডেট হয়েছে");
+            clearProductForm();
+            document.getElementById("cancelEditBtn").style.display = "none";
+          } else {
+            await addDoc(collection(db, "products"), { ...payload, createdAt: serverTimestamp() });
+            showToast("নতুন প্রোডাক্ট যুক্ত হয়েছে");
+            clearProductForm();
+          }
         } catch (err) {
-          showToast("সেভ করা যায়নি: " + err.message);
+          showToast("সেভ করা যায়নি।");
+        }
+      };
+
+      document.getElementById("saveSettingsBtn").onclick = async () => {
+        try {
+          await setDoc(doc(db, "settings", "store"), {
+            bkashNumber: (document.getElementById("setBkash").value || "").trim(),
+            nagadNumber: (document.getElementById("setNagad").value || "").trim(),
+            rocketNumber: (document.getElementById("setRocket").value || "").trim(),
+            supportPhone: (document.getElementById("setSupport").value || "").trim(),
+            whatsappNumber: (document.getElementById("setWhatsapp").value || "").trim(),
+            liveChatUrl: (document.getElementById("setLiveChat").value || "").trim(),
+            headerIcon: (document.getElementById("setIcon").value || "").trim() || "🛍️",
+            heroBadge: (document.getElementById("setHeroBadge").value || "").trim(),
+            heroTitle: (document.getElementById("setHeroTitle").value || "").trim(),
+            heroCta: (document.getElementById("setHeroCta").value || "").trim(),
+            heroSub: (document.getElementById("setHeroSub").value || "").trim(),
+            termsText: (document.getElementById("setTerms").value || "").trim(),
+            privacyText: (document.getElementById("setPrivacy").value || "").trim()
+          }, { merge: true });
+          showToast("সব সেটিংস সেভ হয়েছে!");
+        } catch (err) {
+          showToast("সেটিংস সেভ করা যায়নি।");
         }
       };
     }
 
     function startRealtimeListeners() {
+      unsubSettings = onSnapshot(doc(db, "settings", "store"), (snap) => {
+        if (!snap.exists()) return;
+        const s = snap.data();
+        const setVal = (id, v) => { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = v || ""; };
+        setVal("setBkash", s.bkashNumber);
+        setVal("setNagad", s.nagadNumber);
+        setVal("setRocket", s.rocketNumber);
+        setVal("setSupport", s.supportPhone);
+        setVal("setWhatsapp", s.whatsappNumber);
+        setVal("setLiveChat", s.liveChatUrl);
+        setVal("setIcon", s.headerIcon);
+        setVal("setHeroBadge", s.heroBadge);
+        setVal("setHeroTitle", s.heroTitle);
+        setVal("setHeroCta", s.heroCta);
+        setVal("setHeroSub", s.heroSub);
+        setVal("setTerms", s.termsText);
+        setVal("setPrivacy", s.privacyText);
+      });
+
       unsubProducts = onSnapshot(collection(db, "products"), (snap) => {
         const listEl = document.getElementById("adminProductsList");
+        const stEl = document.getElementById("statProducts");
+        if (stEl) stEl.textContent = snap.size;
         if (!listEl) return;
         listEl.innerHTML = "";
-
-        if (snap.empty) {
-          listEl.textContent = "কোনো প্রোডাক্ট যোগ করা হয়নি।";
-          return;
-        }
+        if (snap.empty) { listEl.textContent = "কোনো প্রোডাক্ট যোগ করা হয়নি।"; return; }
 
         snap.docs.forEach(d => {
           const p = d.data();
@@ -360,9 +516,6 @@
 
           const row = document.createElement("div");
           row.className = "item-row";
-
-          const left = document.createElement("div");
-          left.style.flex = "1";
 
           const titleEl = document.createElement("div");
           titleEl.style.fontWeight = "800";
@@ -389,11 +542,6 @@
           const stockCtrl = document.createElement("div");
           stockCtrl.className = "stock-inline";
 
-          const lbl = document.createElement("span");
-          lbl.style.fontSize = "12px";
-          lbl.style.fontWeight = "700";
-          lbl.textContent = "Stock:";
-
           const inp = document.createElement("input");
           inp.type = "number";
           inp.min = "0";
@@ -404,69 +552,114 @@
           updBtn.className = "btn btn-outline btn-sm";
           updBtn.textContent = "Update Stock";
           updBtn.onclick = async () => {
-            const nextStock = Math.max(0, parseInt(inp.value || "0", 10));
-            try {
-              await updateDoc(doc(db, "products", id), { stock: nextStock });
-              showToast("স্টক আপডেট হয়েছে");
-            } catch (e) {
-              showToast("আপডেট ব্যর্থ: " + e.message);
-            }
+            await updateDoc(doc(db, "products", id), { stock: Math.max(0, parseInt(inp.value || "0", 10)) });
+            showToast("স্টক আপডেট হয়েছে");
+          };
+
+          const editBtn = document.createElement("button");
+          editBtn.className = "btn btn-outline btn-sm";
+          editBtn.textContent = "Edit";
+          editBtn.onclick = () => {
+            editingProductId = id;
+            document.getElementById("pTitle").value = p.title || "";
+            document.getElementById("pCat").value = p.category || "";
+            document.getElementById("pPrice").value = p.price || "";
+            document.getElementById("pOldPrice").value = p.oldPrice || "";
+            document.getElementById("pStock").value = stock;
+            document.getElementById("pImgOrEmoji").value = p.imageUrl || p.emoji || "";
+            document.getElementById("pDetails").value = p.details || "";
+            document.getElementById("addProdBtn").textContent = "Update Product";
+            document.getElementById("cancelEditBtn").style.display = "inline-block";
+            window.scrollTo({ top: 0, behavior: "smooth" });
           };
 
           const delBtn = document.createElement("button");
           delBtn.className = "btn btn-danger btn-sm";
           delBtn.textContent = "Delete";
           delBtn.onclick = async () => {
-            try {
-              await deleteDoc(doc(db, "products", id));
-              showToast("প্রোডাক্ট ডিলিট হয়েছে");
-            } catch (e) {
-              showToast("ডিলিট ব্যর্থ: " + e.message);
-            }
+            await deleteDoc(doc(db, "products", id));
+            showToast("প্রোডাক্ট ডিলিট হয়েছে");
           };
 
-          stockCtrl.append(lbl, inp, updBtn, delBtn);
-          left.append(titleEl, meta, det, stockCtrl);
-          row.appendChild(left);
+          stockCtrl.append(inp, updBtn, editBtn, delBtn);
+          row.append(titleEl, meta, det, stockCtrl);
           listEl.appendChild(row);
         });
       });
 
-      unsubOrders = onSnapshot(collection(db, "orders"), (snap) => {
-        const ordEl = document.getElementById("adminOrdersList");
-        if (!ordEl) return;
-        ordEl.innerHTML = "";
+      unsubUsers = onSnapshot(collection(db, "users"), (snap) => {
+        const countEl = document.getElementById("totalUsersCount");
+        const stEl = document.getElementById("statUsers");
+        const gridEl = document.getElementById("adminUsersGrid");
+        if (countEl) countEl.textContent = snap.size;
+        if (stEl) stEl.textContent = snap.size;
+        if (!gridEl) return;
 
+        gridEl.innerHTML = "";
         if (snap.empty) {
-          ordEl.textContent = "এখনো কোনো অর্ডার আসেনি।";
+          gridEl.style.gridTemplateColumns = "1fr";
+          gridEl.textContent = "এখনো কোনো ইউজার নেই।";
           return;
         }
+        gridEl.style.gridTemplateColumns = "";
+
+        snap.docs.forEach(d => {
+          const u = d.data();
+          const box = document.createElement("div");
+          box.className = "user-box-card";
+          box.innerHTML = `
+            <div style="font-weight:800;font-size:13.5px;"></div>
+            <div></div>
+            <div></div>
+            <div style="font-size:10.5px;color:#666;"></div>
+          `;
+          box.children[0].textContent = u.name || "User";
+          box.children[1].textContent = `Phone: ${u.phone || "-"}`;
+          box.children[2].textContent = `Email: ${u.email || "-"}`;
+          box.children[3].textContent = `UID: ${u.uid || d.id}`;
+          gridEl.appendChild(box);
+        });
+      });
+
+      unsubOrders = onSnapshot(collection(db, "orders"), (snap) => {
+        const ordCountEl = document.getElementById("totalOrdersCount");
+        const stEl = document.getElementById("statOrders");
+        const gridEl = document.getElementById("adminOrdersGrid");
+        if (ordCountEl) ordCountEl.textContent = snap.size;
+        if (stEl) stEl.textContent = snap.size;
+        if (!gridEl) return;
+
+        gridEl.innerHTML = "";
+        if (snap.empty) {
+          gridEl.style.gridTemplateColumns = "1fr";
+          gridEl.textContent = "এখনো কোনো অর্ডার আসেনি।";
+          return;
+        }
+        gridEl.style.gridTemplateColumns = "";
 
         snap.docs.forEach(d => {
           const o = d.data();
           const id = d.id;
 
-          const row = document.createElement("div");
-          row.className = "item-row";
-
-          const info = document.createElement("div");
-          info.style.flex = "1";
+          const box = document.createElement("div");
+          box.className = "order-box-card";
 
           const head = document.createElement("div");
           head.style.fontWeight = "800";
-          head.style.fontSize = "13.5px";
-          head.textContent = `Order #${id.slice(0, 8).toUpperCase()} — ${o.customerName || ""} (${o.phone || ""})`;
+          head.style.fontSize = "13px";
+          head.textContent = `#${id.slice(0, 8).toUpperCase()} • ${o.customerName || ""}`;
 
-          const addr = document.createElement("div");
-          addr.style.fontSize = "12px";
-          addr.style.color = "#444";
-          addr.style.marginTop = "2px";
-          addr.textContent = `Address: ${o.address || ""} • Pay: ${o.paymentMethod || "COD"} ${o.trxId ? "| TrxID: " + o.trxId : ""}`;
+          const phAddr = document.createElement("div");
+          phAddr.style.color = "#444";
+          phAddr.textContent = `Phone: ${o.phone || ""} | Addr: ${o.address || ""}`;
+
+          const payLine = document.createElement("div");
+          payLine.style.color = "#444";
+          payLine.textContent = `Pay: ${o.paymentMethod || "COD"} ${o.trxId ? "| TrxID: " + o.trxId : ""} | Total: ${formatBDT(o.totalAmount)}`;
 
           const itemsTxt = document.createElement("div");
-          itemsTxt.style.fontSize = "12px";
           itemsTxt.style.marginTop = "4px";
-          itemsTxt.textContent = "Items: " + (o.items || []).map(i => `${i.title} x${i.qty}`).join(", ") + ` | Total: ${formatBDT(o.totalAmount)}`;
+          itemsTxt.textContent = "Items: " + (o.items || []).map(i => `${i.title} x${i.qty}`).join(", ");
 
           const statusWrap = document.createElement("div");
           statusWrap.className = "stock-inline";
@@ -488,18 +681,13 @@
           saveStBtn.className = "btn btn-primary btn-sm";
           saveStBtn.textContent = "Save Status";
           saveStBtn.onclick = async () => {
-            try {
-              await updateDoc(doc(db, "orders", id), { status: sel.value });
-              showToast(`অর্ডার স্ট্যাটাস "${sel.value}" করা হয়েছে`);
-            } catch (e) {
-              showToast("স্ট্যাটাস আপডেট ব্যর্থ: " + e.message);
-            }
+            await updateDoc(doc(db, "orders", id), { status: sel.value });
+            showToast(`স্ট্যাটাস "${sel.value}" হয়েছে`);
           };
 
           statusWrap.append(sel, saveStBtn);
-          info.append(head, addr, itemsTxt, statusWrap);
-          row.appendChild(info);
-          ordEl.appendChild(row);
+          box.append(head, phAddr, payLine, itemsTxt, statusWrap);
+          gridEl.appendChild(box);
         });
       });
     }
