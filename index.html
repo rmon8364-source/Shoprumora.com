@@ -28,12 +28,7 @@
       --radius-pill: 999px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
       font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
@@ -50,7 +45,7 @@
       min-height: 100vh;
       background-color: var(--bg-cream);
       position: relative;
-      padding-bottom: 84px;
+      padding-bottom: 90px;
       box-shadow: 0 0 35px rgba(0, 0, 0, 0.14);
       overflow-x: hidden;
     }
@@ -70,7 +65,7 @@
       gap: 8px;
       margin-bottom: 10px;
     }
-    .header-left { display: flex; align-items: center; gap: 10px; }
+    .header-left { display: flex; align-items: center; gap: 8px; }
     .icon-btn {
       background: transparent;
       border: none;
@@ -84,14 +79,14 @@
       position: relative;
     }
     .brand-logo {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
       color: var(--primary);
-      letter-spacing: -0.4px;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 5px;
+      user-select: none;
     }
     .brand-logo span.bd-tag {
       font-size: 10px;
@@ -157,10 +152,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
 
     .hero-section {
-      position: relative;
       margin: 10px 12px;
       border-radius: var(--radius-md);
       overflow: hidden;
@@ -176,11 +171,11 @@
       padding: 3px 10px;
       border-radius: var(--radius-pill);
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 8px;
     }
     .hero-title { font-size: 20px; font-weight: 800; line-height: 1.28; margin-bottom: 6px; }
-    .hero-sub { font-size: 12.5px; opacity: 0.92; margin-bottom: 12px; }
+    .hero-sub { font-size: 12.5px; opacity: 0.94; margin-bottom: 12px; line-height: 1.45; }
     .hero-cta-btn {
       background: #fff;
       color: var(--primary);
@@ -291,24 +286,16 @@
     .price-row { display: flex; align-items: baseline; gap: 6px; margin-top: 2px; }
     .current-price { font-size: 14px; font-weight: 800; color: var(--primary); }
     .old-price { font-size: 11px; color: #888; text-decoration: line-through; }
-    .meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 10.5px;
-      margin-top: 2px;
-    }
     .stock-badge {
       background: var(--success-bg);
       color: var(--success);
       font-weight: 700;
       padding: 2px 6px;
       border-radius: 5px;
+      font-size: 10.5px;
+      display: inline-block;
     }
-    .stock-badge.out {
-      background: var(--danger-bg);
-      color: var(--danger);
-    }
+    .stock-badge.out { background: var(--danger-bg); color: var(--danger); }
     .details-link-btn {
       background: #f5efe6;
       color: #222;
@@ -332,10 +319,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .add-cart-btn:disabled {
-      background: #aaa;
-      cursor: not-allowed;
-    }
+    .add-cart-btn:disabled { background: #aaa; cursor: not-allowed; }
 
     .sub-page { display: none; padding: 14px 12px; min-height: 75vh; }
     .sub-page.active { display: block; }
@@ -367,7 +351,7 @@
       cursor: pointer;
       margin-top: 8px;
     }
-    .btn-primary-full:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary-full:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-outline-full {
       width: 100%;
       background: #fff;
@@ -434,6 +418,46 @@
       outline: none;
       font-family: inherit;
     }
+    .auth-switch-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #f4efe8;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    .auth-tab-btn {
+      border: none;
+      background: transparent;
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      color: #444;
+    }
+    .auth-tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .pay-info-box {
+      background: #fff7f8;
+      border: 1px solid #f4cbd3;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12px;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .terms-check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 11.5px;
+      margin: 8px 0;
+      line-height: 1.4;
+    }
 
     .modal-backdrop {
       position: fixed;
@@ -453,6 +477,25 @@
       padding: 18px 16px 24px;
       max-height: 88vh;
       overflow-y: auto;
+    }
+
+    .whatsapp-float-btn {
+      position: fixed;
+      bottom: 74px;
+      right: max(14px, calc(50% - 226px));
+      background: #16a34a;
+      color: #fff;
+      border: 2px solid #fff;
+      border-radius: var(--radius-pill);
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      z-index: 45;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .bottom-nav {
@@ -512,7 +555,8 @@
       pointer-events: none;
       transition: all 0.25s ease;
       z-index: 120;
-      white-space: nowrap;
+      max-width: 92vw;
+      text-align: center;
     }
     .toast-msg.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -523,7 +567,21 @@
       font-size: 11.5px;
       text-align: center;
     }
-    .site-footer a { color: #f5b82e; text-decoration: none; font-weight: 700; }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 8px 0;
+    }
+    .footer-links button {
+      background: none;
+      border: none;
+      color: #f5b82e;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -533,8 +591,10 @@
     <header class="main-header">
       <div class="header-top-row">
         <div class="header-left">
-          <div class="brand-logo" onclick="switchTab('home')">
-            Shoprumora <span class="bd-tag">.com</span>
+          <div class="brand-logo" id="brandLogoTap" onclick="switchTab('home')">
+            <span id="headerIconEmoji">🛍️</span>
+            <span id="headerBrandTitle">Shoprumora</span>
+            <span class="bd-tag">.com</span>
           </div>
         </div>
         <div class="header-right">
@@ -554,16 +614,16 @@
 
     <div class="seller-strip">
       <span>✦ Login Required to Order</span>
-      <span>Cash on Delivery • All Bangladesh</span>
+      <span id="topSupportText">Support: 01354744180</span>
     </div>
 
     <!-- HOME TAB -->
     <main id="tab-home" class="sub-page active" style="padding:0;">
       <section class="hero-section">
-        <div class="hero-kicker">✨ SHOPRUMORA OFFICIAL</div>
-        <h1 class="hero-title">Shoprumora.com</h1>
-        <p class="hero-sub">অথেনটিক পণ্য, লাইভ স্টক ও নিরাপদ অর্ডার ট্র্যাকিং — লগইন করে অর্ডার করুন।</p>
-        <button class="hero-cta-btn" onclick="document.getElementById('productsSection').scrollIntoView({behavior:'smooth'})">
+        <div class="hero-kicker" id="heroBadgeText">✨ SHOPRUMORA OFFICIAL</div>
+        <h1 class="hero-title" id="heroTitleText">Shoprumora.com</h1>
+        <p class="hero-sub" id="heroSubText">অথেনটিক পণ্য, লাইভ স্টক ও নিরাপদ অর্ডার ট্র্যাকিং — লগইন করে অর্ডার করুন।</p>
+        <button class="hero-cta-btn" id="heroCtaBtn" onclick="document.getElementById('productsSection').scrollIntoView({behavior:'smooth'})">
           প্রোডাক্ট দেখুন →
         </button>
       </section>
@@ -581,9 +641,13 @@
       </section>
 
       <footer class="site-footer">
-        <div style="font-size:15px;font-weight:800;color:#f5b82e;margin-bottom:6px;">Shoprumora.com</div>
-        <p>Trusted Online Shopping Store in Bangladesh.</p>
-        <p style="margin-top:8px;"><a href="admin.html">Admin Panel →</a></p>
+        <div style="font-size:15px;font-weight:800;color:#f5b82e;margin-bottom:4px;">Shoprumora.com</div>
+        <div id="footerSupportLine" style="margin-bottom:6px;">Live Support: 01354744180</div>
+        <div class="footer-links">
+          <button onclick="openPolicyModal('terms')">Terms & Conditions</button>
+          <button onclick="openPolicyModal('privacy')">Privacy & Return Policy</button>
+          <button onclick="openLiveChat()">Live Chat</button>
+        </div>
         <p style="margin-top:10px;opacity:0.75;">© 2026 Shoprumora.com. All rights reserved.</p>
       </footer>
     </main>
@@ -597,7 +661,7 @@
       <div id="cartItemsContainer"></div>
     </section>
 
-    <!-- MY ORDERS TAB (লাইভ স্ট্যাটাস) -->
+    <!-- MY ORDERS TAB -->
     <section id="tab-orders" class="sub-page">
       <div class="page-top-bar">
         <div class="page-top-title">📦 My Orders</div>
@@ -613,10 +677,13 @@
       <div id="accountContainer"></div>
     </section>
 
-    <!-- MODAL FOR PRODUCT DETAILS & CHECKOUT -->
+    <!-- MODAL -->
     <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()">
       <div class="sheet-box" id="sheetContent"></div>
     </div>
+
+    <!-- WHATSAPP / LIVE CHAT BUTTON -->
+    <button class="whatsapp-float-btn" onclick="openLiveChat()">💬 WhatsApp Chat</button>
 
     <!-- BOTTOM NAV -->
     <nav class="bottom-nav">
@@ -655,6 +722,7 @@
       onSnapshot,
       addDoc,
       doc,
+      setDoc,
       updateDoc,
       query,
       where,
@@ -675,20 +743,43 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    // ডিফল্ট প্রোডাক্ট (Firestore-এ কোনো প্রোডাক্ট না থাকলে এগুলো দেখাবে, অ্যাডমিন যোগ করলে Firestore-এরগুলো আসবে)
-    const fallbackProducts = [
-      { id: "demo1", title: "HAVIT H2262D Music Headset", price: 1000, oldPrice: 1600, stock: 12, category: "Electronics", emoji: "🎧", imageUrl: "", details: "Clear stereo sound, comfortable ear cushion, and durable cable." },
-      { id: "demo2", title: "Smart RGB Atmosphere Lamp", price: 945, oldPrice: 1200, stock: 8, category: "Home & Living", emoji: "💡", imageUrl: "", details: "Multi-color ambient light for room decor and desk setup." },
-      { id: "demo3", title: "Men's Casual Sneakers", price: 2150, oldPrice: 2450, stock: 5, category: "Fashion", emoji: "👟", imageUrl: "", details: "Breathable upper and cushioned sole for everyday wear." },
-      { id: "demo4", title: "Electric Travel Kettle", price: 1500, oldPrice: 1800, stock: 0, category: "Home & Living", emoji: "🫖", imageUrl: "", details: "Fast boiling stainless steel kettle with auto shut-off." }
-    ];
+    let storeSettings = {
+      headerIcon: "🛍️",
+      heroBadge: "✨ SHOPRUMORA OFFICIAL",
+      heroTitle: "Shoprumora.com",
+      heroSub: "অথেনটিক পণ্য, লাইভ স্টক ও নিরাপদ অর্ডার ট্র্যাকিং — লগইন করে অর্ডার করুন।",
+      heroCta: "প্রোডাক্ট দেখুন →",
+      supportPhone: "01354744180",
+      whatsappNumber: "",
+      liveChatUrl: "",
+      bkashNumber: "",
+      nagadNumber: "",
+      rocketNumber: "",
+      termsText: "১. লগইন অবস্থায় অর্ডার করতে হবে। ২. ডেলিভারির সময় পণ্য যাচাই করে নিন। ৩. ভুল ঠিকানা বা নম্বর দিলে অর্ডার বিলম্ব হতে পারে।",
+      privacyText: "আপনার নাম, ফোন ও ঠিকানা শুধু অর্ডার ডেলিভারি ও সাপোর্টের কাজে ব্যবহৃত হয়। কোনো তৃতীয় পক্ষের কাছে বিক্রি করা হয় না।"
+    };
 
-    let products = [...fallbackProducts];
+    // শুধু অ্যাডমিন থেকে যোগ করা প্রোডাক্টই দেখাবে
+    let products = [];
     let selectedCategory = "All";
     let cart = [];
     let currentUser = null;
+    let currentUserProfile = null;
     let unsubscribeOrders = null;
+    let authMode = "login";
     let isPlacingOrder = false;
+
+    // লোগোতে ৫ বার দ্রুত ট্যাপ করলে গোপন প্রবেশপথ (শুধু অ্যাডমিনের জন্য)
+    let logoTaps = 0;
+    document.getElementById("brandLogoTap").addEventListener("click", () => {
+      logoTaps++;
+      clearTimeout(window._logoTapTimer);
+      window._logoTapTimer = setTimeout(() => { logoTaps = 0; }, 1400);
+      if (logoTaps >= 5) {
+        logoTaps = 0;
+        window.location.href = "portal-gate.html";
+      }
+    });
 
     function formatBDT(n) {
       return "৳" + Number(n || 0).toLocaleString("en-IN");
@@ -699,8 +790,112 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(window._t);
-      window._t = setTimeout(() => el.classList.remove("show"), 2200);
+      window._t = setTimeout(() => el.classList.remove("show"), 2400);
     }
+
+    function friendlyAuthError(errCode, mode) {
+      if (errCode === "auth/invalid-email") return "সঠিক ইমেইল ঠিকানা লিখুন (যেমন: name@gmail.com)।";
+      if (errCode === "auth/weak-password") return "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।";
+      if (errCode === "auth/email-already-in-use") return "এই ইমেইল বা নম্বর দিয়ে আগেই অ্যাকাউন্ট আছে। Login ট্যাবে গিয়ে লগইন করুন।";
+      if (errCode === "auth/user-not-found" || errCode === "auth/invalid-credential") {
+        return mode === "signup"
+          ? "অ্যাকাউন্ট তৈরি করা যায়নি। সঠিক তথ্য দিয়ে আবার চেষ্টা করুন।"
+          : "ইমেইল/নম্বর বা পাসওয়ার্ড সঠিক নয়।";
+      }
+      return mode === "signup" ? "অ্যাকাউন্ট তৈরি করা যায়নি। তথ্য যাচাই করুন।" : "লগইন করা যায়নি। তথ্য যাচাই করুন।";
+    }
+
+    function applyStoreSettings() {
+      document.getElementById("headerIconEmoji").textContent = storeSettings.headerIcon || "🛍️";
+      document.getElementById("heroBadgeText").textContent = storeSettings.heroBadge || "✨ SHOPRUMORA OFFICIAL";
+      document.getElementById("heroTitleText").textContent = storeSettings.heroTitle || "Shoprumora.com";
+      document.getElementById("heroSubText").textContent = storeSettings.heroSub || "অথেনটিক পণ্য, লাইভ স্টক ও নিরাপদ অর্ডার ট্র্যাকিং।";
+      document.getElementById("heroCtaBtn").textContent = storeSettings.heroCta || "প্রোডাক্ট দেখুন →";
+      const sup = storeSettings.supportPhone || "01354744180";
+      document.getElementById("topSupportText").textContent = "Support: " + sup;
+      document.getElementById("footerSupportLine").textContent = "Live Support: " + sup;
+    }
+
+    window.openLiveChat = function() {
+      const chatUrl = (storeSettings.liveChatUrl || "").trim();
+      if (/^https?:\/\//i.test(chatUrl)) {
+        window.open(chatUrl, "_blank", "noopener,noreferrer");
+        return;
+      }
+      const rawWa = (storeSettings.whatsappNumber || storeSettings.supportPhone || "").replace(/\D/g, "");
+      if (rawWa.length >= 10) {
+        const waNum = rawWa.startsWith("88") ? rawWa : "88" + rawWa;
+        window.open(`https://wa.me/${waNum}`, "_blank", "noopener,noreferrer");
+        return;
+      }
+      showToast("লাইভ চ্যাট লিংক এখনো সেট করা হয়নি।");
+    };
+
+    window.openPolicyModal = function(type) {
+      const sheet = document.getElementById("sheetContent");
+      sheet.innerHTML = "";
+
+      const title = document.createElement("h3");
+      title.style.fontSize = "17px";
+      title.style.fontWeight = "800";
+      title.style.marginBottom = "10px";
+      title.textContent = type === "terms" ? "Terms & Conditions" : "Privacy & Return Policy";
+
+      const body = document.createElement("p");
+      body.style.fontSize = "13px";
+      body.style.lineHeight = "1.65";
+      body.style.color = "#222";
+      body.style.whiteSpace = "pre-line";
+      body.textContent = type === "terms" ? storeSettings.termsText : storeSettings.privacyText;
+
+      const closeBtn = document.createElement("button");
+      closeBtn.className = "btn-primary-full";
+      closeBtn.textContent = "Close";
+      closeBtn.onclick = closeModal;
+
+      sheet.append(title, body, closeBtn);
+      document.getElementById("modalBackdrop").classList.add("open");
+    };
+
+    onSnapshot(doc(db, "settings", "store"), (snap) => {
+      if (snap.exists()) {
+        storeSettings = { ...storeSettings, ...snap.data() };
+        applyStoreSettings();
+      }
+    });
+
+    // শুধু Firestore-এর products কালেকশন থেকে প্রোডাক্ট দেখাবে
+    onSnapshot(collection(db, "products"), (snap) => {
+      products = snap.docs.map(d => ({ id: d.id, ...d.data(), isFirestore: true }));
+      renderCategoryStrip();
+      renderProducts();
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      if (unsubscribeOrders) { unsubscribeOrders(); unsubscribeOrders = null; }
+      if (user) {
+        onSnapshot(doc(db, "users", user.uid), (uSnap) => {
+          currentUserProfile = uSnap.exists() ? uSnap.data() : null;
+          if (document.getElementById("tab-account").classList.contains("active")) {
+            renderAccount();
+          }
+        });
+
+        const q = query(collection(db, "orders"), where("userId", "==", user.uid));
+        unsubscribeOrders = onSnapshot(q, (snap) => {
+          window._userOrders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          if (document.getElementById("tab-orders").classList.contains("active")) {
+            renderMyOrders();
+          }
+        });
+      } else {
+        currentUserProfile = null;
+        window._userOrders = [];
+      }
+      if (document.getElementById("tab-account").classList.contains("active")) renderAccount();
+      if (document.getElementById("tab-orders").classList.contains("active")) renderMyOrders();
+    });
 
     window.switchTab = function(tab) {
       document.querySelectorAll(".sub-page").forEach(p => p.classList.remove("active"));
@@ -717,48 +912,11 @@
       document.getElementById("modalBackdrop").classList.remove("open");
     };
 
-    // Firestore থেকে রিয়েল-টাইম প্রোডাক্ট ও স্টক লোড
-    onSnapshot(collection(db, "products"), (snap) => {
-      if (!snap.empty) {
-        products = snap.docs.map(d => ({ id: d.id, ...d.data(), isFirestore: true }));
-      } else {
-        products = [...fallbackProducts];
-      }
-      renderCategoryStrip();
-      renderProducts();
-    }, () => {
-      renderCategoryStrip();
-      renderProducts();
-    });
-
-    // Auth অবস্থা পর্যবেক্ষণ
-    onAuthStateChanged(auth, (user) => {
-      currentUser = user;
-      if (unsubscribeOrders) {
-        unsubscribeOrders();
-        unsubscribeOrders = null;
-      }
-      if (user) {
-        const q = query(collection(db, "orders"), where("userId", "==", user.uid));
-        unsubscribeOrders = onSnapshot(q, (snap) => {
-          window._userOrders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          if (document.getElementById("tab-orders").classList.contains("active")) {
-            renderMyOrders();
-          }
-        });
-      } else {
-        window._userOrders = [];
-      }
-      renderAccount();
-      if (document.getElementById("tab-orders").classList.contains("active")) {
-        renderMyOrders();
-      }
-    });
-
     function renderCategoryStrip() {
       const cats = ["All", ...new Set(products.map(p => p.category || "General"))];
       const strip = document.getElementById("categoryFilterStrip");
       strip.innerHTML = "";
+      if (!products.length) return;
       cats.forEach(cat => {
         const btn = document.createElement("button");
         btn.className = "cat-chip" + (selectedCategory === cat ? " active" : "");
@@ -782,13 +940,15 @@
 
       const grid = document.getElementById("productGrid");
       grid.innerHTML = "";
-
       if (!filtered.length) {
         const empty = document.createElement("div");
         empty.style.gridColumn = "1 / -1";
         empty.style.textAlign = "center";
-        empty.style.padding = "20px";
-        empty.textContent = "কোনো প্রোডাক্ট পাওয়া যায়নি।";
+        empty.style.padding = "24px 12px";
+        empty.style.color = "#666";
+        empty.textContent = products.length === 0
+          ? "এখনো কোনো প্রোডাক্ট যোগ করা হয়নি।"
+          : "এই ক্যাটাগরি বা সার্চে কোনো প্রোডাক্ট পাওয়া যায়নি।";
         grid.appendChild(empty);
         return;
       }
@@ -845,12 +1005,9 @@
           priceRow.appendChild(oldEl);
         }
 
-        const metaRow = document.createElement("div");
-        metaRow.className = "meta-row";
         const stockBadge = document.createElement("span");
         stockBadge.className = "stock-badge" + (stock <= 0 ? " out" : "");
         stockBadge.textContent = stock > 0 ? `Stock: ${stock} left` : "Out of Stock";
-        metaRow.appendChild(stockBadge);
 
         const detBtn = document.createElement("button");
         detBtn.className = "details-link-btn";
@@ -863,7 +1020,7 @@
         addBtn.disabled = stock <= 0;
         addBtn.onclick = () => addToCart(p.id);
 
-        body.append(titleEl, priceRow, metaRow, detBtn, addBtn);
+        body.append(titleEl, priceRow, stockBadge, detBtn, addBtn);
         card.append(imgWrap, body);
         grid.appendChild(card);
       });
@@ -879,14 +1036,14 @@
       const h3 = document.createElement("h3");
       h3.style.fontSize = "17px";
       h3.style.fontWeight = "800";
-      h3.style.marginBottom = "8px";
+      h3.style.marginBottom = "6px";
       h3.textContent = p.title || "Product Details";
 
-      const catInfo = document.createElement("div");
-      catInfo.style.fontSize = "12px";
-      catInfo.style.color = "#666";
-      catInfo.style.marginBottom = "8px";
-      catInfo.textContent = `Category: ${p.category || "General"} • Available Stock: ${stock > 0 ? stock : "Out of Stock"}`;
+      const meta = document.createElement("div");
+      meta.style.fontSize = "12px";
+      meta.style.color = "#666";
+      meta.style.marginBottom = "8px";
+      meta.textContent = `Category: ${p.category || "General"} • Stock: ${stock > 0 ? stock : "Out of Stock"}`;
 
       const priceEl = document.createElement("div");
       priceEl.style.fontSize = "18px";
@@ -898,25 +1055,21 @@
       const desc = document.createElement("p");
       desc.style.fontSize = "13px";
       desc.style.lineHeight = "1.55";
-      desc.style.color = "#222";
       desc.style.marginBottom = "14px";
-      desc.textContent = p.details || "বিস্তারিত বিবরণ শীঘ্রই যুক্ত করা হবে।";
+      desc.textContent = p.details || "বিস্তারিত বিবরণ নেই।";
 
       const btnAdd = document.createElement("button");
       btnAdd.className = "btn-primary-full";
       btnAdd.disabled = stock <= 0;
       btnAdd.textContent = stock > 0 ? "🛒 Add to Cart" : "Out of Stock";
-      btnAdd.onclick = () => {
-        addToCart(p.id);
-        closeModal();
-      };
+      btnAdd.onclick = () => { addToCart(p.id); closeModal(); };
 
       const btnClose = document.createElement("button");
       btnClose.className = "btn-outline-full";
       btnClose.textContent = "Close";
       btnClose.onclick = closeModal;
 
-      sheet.append(h3, catInfo, priceEl, desc, btnAdd, btnClose);
+      sheet.append(h3, meta, priceEl, desc, btnAdd, btnClose);
       document.getElementById("modalBackdrop").classList.add("open");
     };
 
@@ -924,18 +1077,12 @@
       const p = products.find(item => item.id === id);
       if (!p) return;
       const stock = Number(p.stock ?? 0);
-      if (stock <= 0) {
-        showToast("এই প্রোডাক্টটি স্টকে নেই");
-        return;
-      }
+      if (stock <= 0) return showToast("এই প্রোডাক্টটি স্টকে নেই");
       const existing = cart.find(c => c.id === id);
-      const currentQty = existing ? existing.qty : 0;
-      if (currentQty + 1 > stock) {
-        showToast(`সর্বোচ্চ ${stock}টি নেওয়া যাবে`);
-        return;
-      }
+      const curQty = existing ? existing.qty : 0;
+      if (curQty + 1 > stock) return showToast(`সর্বোচ্চ ${stock}টি নেওয়া যাবে`);
       if (existing) existing.qty += 1;
-      else cart.push({ id: p.id, title: p.title, price: Number(p.price), qty: 1, isFirestore: Boolean(p.isFirestore) });
+      else cart.push({ id: p.id, title: p.title, price: Number(p.price), qty: 1, isFirestore: true });
       updateCartBadges();
       showToast("কার্টে যুক্ত হয়েছে");
     }
@@ -946,10 +1093,7 @@
       const prod = products.find(p => p.id === id);
       const maxStock = prod ? Number(prod.stock ?? 99) : 99;
       const nextQty = cart[idx].qty + delta;
-      if (nextQty > maxStock) {
-        showToast(`স্টকে ${maxStock}টি আছে`);
-        return;
-      }
+      if (nextQty > maxStock) return showToast(`স্টকে ${maxStock}টি আছে`);
       if (nextQty <= 0) cart.splice(idx, 1);
       else cart[idx].qty = nextQty;
       updateCartBadges();
@@ -978,7 +1122,7 @@
         const empty = document.createElement("div");
         empty.className = "card-box";
         empty.style.textAlign = "center";
-        empty.textContent = "আপনার কার্ট খালি। প্রোডাক্ট যোগ করুন।";
+        empty.textContent = "আপনার কার্ট খালি।";
         box.appendChild(empty);
         return;
       }
@@ -1006,7 +1150,6 @@
 
         const qCtrl = document.createElement("div");
         qCtrl.className = "qty-controls";
-
         const minus = document.createElement("button");
         minus.className = "qty-btn";
         minus.textContent = "-";
@@ -1030,23 +1173,16 @@
 
       const summary = document.createElement("div");
       summary.className = "card-box";
-
-      const subRow = document.createElement("div");
-      subRow.style.display = "flex";
-      subRow.style.justifyContent = "space-between";
-      subRow.style.fontWeight = "800";
-      subRow.style.fontSize = "14px";
-
-      const l = document.createElement("span");
-      l.textContent = "Subtotal";
-      const v = document.createElement("span");
-      v.style.color = "var(--primary)";
-      v.textContent = formatBDT(subtotal);
-      subRow.append(l, v);
+      summary.innerHTML = `
+        <div style="display:flex;justify-content:space-between;font-weight:800;font-size:14px;">
+          <span>Subtotal</span>
+          <span style="color:var(--primary);">${formatBDT(subtotal)}</span>
+        </div>
+      `;
 
       const checkoutBtn = document.createElement("button");
       checkoutBtn.className = "btn-primary-full";
-      checkoutBtn.textContent = currentUser ? "Proceed to Checkout →" : "Login Required to Checkout →";
+      checkoutBtn.textContent = currentUser ? "Proceed to Checkout →" : "Login / Sign Up to Order →";
       checkoutBtn.onclick = () => {
         if (!currentUser) {
           showToast("অর্ডার করতে প্রথমে লগইন করুন");
@@ -1056,7 +1192,7 @@
         openCheckoutSheet(subtotal);
       };
 
-      summary.append(subRow, checkoutBtn);
+      summary.appendChild(checkoutBtn);
       box.appendChild(summary);
     }
 
@@ -1064,15 +1200,22 @@
       const delivery = 80;
       const total = subtotal + delivery;
       const sheet = document.getElementById("sheetContent");
+
+      const payLines = [];
+      if (storeSettings.bkashNumber) payLines.push(`bKash: ${storeSettings.bkashNumber}`);
+      if (storeSettings.nagadNumber) payLines.push(`Nagad: ${storeSettings.nagadNumber}`);
+      if (storeSettings.rocketNumber) payLines.push(`Rocket: ${storeSettings.rocketNumber}`);
+
       sheet.innerHTML = `
-        <h3 style="font-size:16px;font-weight:800;margin-bottom:10px;">Confirm Order (${formatBDT(total)})</h3>
+        <h3 style="font-size:16px;font-weight:800;margin-bottom:8px;">Checkout (${formatBDT(total)})</h3>
+        ${payLines.length ? `<div class="pay-info-box"><strong>পেমেন্ট নম্বরসমূহ:</strong><br/>${payLines.join(" • ")}</div>` : ""}
         <div class="form-group">
           <label>আপনার নাম</label>
-          <input type="text" class="form-control" id="ordName" placeholder="পুরো নাম লিখুন" />
+          <input type="text" class="form-control" id="ordName" value="${currentUserProfile?.name || ""}" placeholder="পুরো নাম লিখুন" />
         </div>
         <div class="form-group">
           <label>মোবাইল নম্বর (১১ ডিজিট)</label>
-          <input type="tel" class="form-control" id="ordPhone" placeholder="01XXXXXXXXX" />
+          <input type="tel" class="form-control" id="ordPhone" value="${currentUserProfile?.phone || ""}" placeholder="01XXXXXXXXX" />
         </div>
         <div class="form-group">
           <label>সম্পূর্ণ ঠিকানা</label>
@@ -1088,9 +1231,13 @@
           </select>
         </div>
         <div class="form-group">
-          <label>TrxID (bKash/Nagad/Rocket হলে ঐচ্ছিক)</label>
+          <label>TrxID (মোবাইল পেমেন্ট হলে)</label>
           <input type="text" class="form-control" id="ordTrx" placeholder="Transaction ID" />
         </div>
+        <label class="terms-check-row">
+          <input type="checkbox" id="ordAgreeTerms" checked />
+          <span>আমি <button type="button" style="background:none;border:none;color:var(--primary);font-weight:700;text-decoration:underline;cursor:pointer;" onclick="openPolicyModal('terms')">Terms & Conditions</button> মেনে অর্ডার করছি।</span>
+        </label>
         <button class="btn-primary-full" id="submitOrderBtn">Place Order (${formatBDT(total)}) ✓</button>
         <button class="btn-outline-full" onclick="closeModal()">Cancel</button>
       `;
@@ -1102,7 +1249,9 @@
         const address = (document.getElementById("ordAddress").value || "").trim();
         const paymentMethod = document.getElementById("ordPayMethod").value;
         const trxId = (document.getElementById("ordTrx").value || "").trim();
+        const agreed = document.getElementById("ordAgreeTerms").checked;
 
+        if (!agreed) return showToast("Terms & Conditions মেনে নিন");
         if (name.length < 2) return showToast("সঠিক নাম লিখুন");
         if (!/^01\d{9}$/.test(phone)) return showToast("সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন");
         if (address.length < 4) return showToast("সম্পূর্ণ ঠিকানা লিখুন");
@@ -1129,14 +1278,11 @@
             createdAt: serverTimestamp()
           });
 
-          // Firestore প্রোডাক্টের স্টক কমানো
           for (const item of cart) {
-            if (item.isFirestore) {
-              const prod = products.find(p => p.id === item.id);
-              if (prod) {
-                const newStock = Math.max(0, Number(prod.stock || 0) - item.qty);
-                await updateDoc(doc(db, "products", item.id), { stock: newStock });
-              }
+            const prod = products.find(p => p.id === item.id);
+            if (prod) {
+              const nextStock = Math.max(0, Number(prod.stock || 0) - item.qty);
+              await updateDoc(doc(db, "products", item.id), { stock: nextStock });
             }
           }
 
@@ -1146,7 +1292,7 @@
           showToast("অর্ডার সফলভাবে জমা হয়েছে!");
           switchTab("orders");
         } catch (err) {
-          showToast("অর্ডার জমা দেওয়া যায়নি: " + err.message);
+          showToast("অর্ডার জমা দেওয়া যায়নি। আবার চেষ্টা করুন।");
         } finally {
           isPlacingOrder = false;
           btn.disabled = false;
@@ -1165,14 +1311,12 @@
         const card = document.createElement("div");
         card.className = "card-box";
         card.style.textAlign = "center";
-        const msg = document.createElement("p");
-        msg.style.marginBottom = "10px";
-        msg.textContent = "নিজের অর্ডার ও স্ট্যাটাস দেখতে লগইন করুন।";
+        card.innerHTML = `<p style="margin-bottom:10px;">নিজের অর্ডার ও স্ট্যাটাস দেখতে লগইন করুন।</p>`;
         const btn = document.createElement("button");
         btn.className = "btn-primary-full";
-        btn.textContent = "Go to Login";
+        btn.textContent = "Go to Login / Sign Up";
         btn.onclick = () => switchTab("account");
-        card.append(msg, btn);
+        card.appendChild(btn);
         box.appendChild(card);
         return;
       }
@@ -1213,15 +1357,25 @@
         info.style.color = "#444";
         info.textContent = `Total: ${formatBDT(ord.totalAmount)} • ${ord.paymentMethod || "COD"}`;
 
-        const itemList = document.createElement("div");
-        itemList.style.fontSize = "12px";
-        itemList.style.marginTop = "6px";
-        itemList.style.color = "#222";
-        itemList.textContent = "Items: " + (ord.items || []).map(i => `${i.title} (x${i.qty})`).join(", ");
+        const itemsTxt = document.createElement("div");
+        itemsTxt.style.fontSize = "12px";
+        itemsTxt.style.marginTop = "6px";
+        itemsTxt.textContent = "Items: " + (ord.items || []).map(i => `${i.title} (x${i.qty})`).join(", ");
 
-        card.append(top, info, itemList);
+        card.append(top, info, itemsTxt);
         box.appendChild(card);
       });
+    }
+
+    function resolveLoginIdentifier(rawVal) {
+      const v = (rawVal || "").trim();
+      if (/^01\d{9}$/.test(v)) {
+        return { email: `${v}@phone.shoprumora.local`, phone: v, isPhone: true };
+      }
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
+        return { email: v.toLowerCase(), phone: "", isPhone: false };
+      }
+      return null;
     }
 
     function renderAccount() {
@@ -1235,20 +1389,22 @@
         const title = document.createElement("div");
         title.style.fontWeight = "800";
         title.style.fontSize = "15px";
-        title.textContent = "Logged in Account";
+        title.textContent = currentUserProfile?.name || "My Account";
 
-        const email = document.createElement("div");
-        email.style.fontSize = "12.5px";
-        email.style.color = "#555";
-        email.style.marginTop = "4px";
-        email.textContent = currentUser.email || "";
+        const sub = document.createElement("div");
+        sub.style.fontSize = "12.5px";
+        sub.style.color = "#555";
+        sub.style.marginTop = "4px";
+        sub.textContent = currentUserProfile?.phone
+          ? `Phone: ${currentUserProfile.phone}`
+          : (currentUser.email || "");
 
         const outBtn = document.createElement("button");
         outBtn.className = "btn-outline-full";
         outBtn.textContent = "Logout";
-        outBtn.onclick = () => signOut(auth).then(() => showToast("Logged out"));
+        outBtn.onclick = () => signOut(auth).then(() => showToast("লগআউট হয়েছে"));
 
-        card.append(title, email, outBtn);
+        card.append(title, sub, outBtn);
         box.appendChild(card);
         return;
       }
@@ -1256,43 +1412,72 @@
       const card = document.createElement("div");
       card.className = "card-box";
       card.innerHTML = `
-        <h3 style="font-size:16px;font-weight:800;margin-bottom:10px;">Login / Sign Up</h3>
+        <div class="auth-switch-tabs">
+          <button class="auth-tab-btn ${authMode === "login" ? "active" : ""}" id="tabBtnLogin">Login</button>
+          <button class="auth-tab-btn ${authMode === "signup" ? "active" : ""}" id="tabBtnSignup">Create Account</button>
+        </div>
+        <h3 style="font-size:16px;font-weight:800;margin-bottom:10px;">
+          ${authMode === "login" ? "অ্যাকাউন্টে লগইন করুন" : "নতুন অ্যাকাউন্ট তৈরি করুন"}
+        </h3>
+        ${authMode === "signup" ? `
+          <div class="form-group">
+            <label>আপনার নাম</label>
+            <input type="text" class="form-control" id="authName" placeholder="পুরো নাম লিখুন" />
+          </div>
+        ` : ""}
         <div class="form-group">
-          <label>Email</label>
-          <input type="email" class="form-control" id="authEmail" placeholder="you@example.com" />
+          <label>মোবাইল নম্বর (01XXXXXXXXX) অথবা ইমেইল</label>
+          <input type="text" class="form-control" id="authIdentifier" placeholder="017XXXXXXXX অথবা name@gmail.com" />
         </div>
         <div class="form-group">
-          <label>Password (কমপক্ষে ৬ অক্ষর)</label>
+          <label>পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label>
           <input type="password" class="form-control" id="authPass" placeholder="********" />
         </div>
-        <button class="btn-primary-full" id="loginBtn">Login</button>
-        <button class="btn-outline-full" id="signupBtn">Create New Account</button>
+        <button class="btn-primary-full" id="submitAuthBtn">
+          ${authMode === "login" ? "Login →" : "Create Account →"}
+        </button>
       `;
 
       box.appendChild(card);
 
-      document.getElementById("loginBtn").onclick = async () => {
-        const em = (document.getElementById("authEmail").value || "").trim();
-        const pw = document.getElementById("authPass").value || "";
-        try {
-          await signInWithEmailAndPassword(auth, em, pw);
-          showToast("সফলভাবে লগইন হয়েছে");
-        } catch (e) {
-          showToast("লগইন ব্যর্থ: " + e.message);
-        }
-      };
+      document.getElementById("tabBtnLogin").onclick = () => { authMode = "login"; renderAccount(); };
+      document.getElementById("tabBtnSignup").onclick = () => { authMode = "signup"; renderAccount(); };
 
-      document.getElementById("signupBtn").onclick = async () => {
-        const em = (document.getElementById("authEmail").value || "").trim();
+      document.getElementById("submitAuthBtn").onclick = async () => {
+        const rawId = document.getElementById("authIdentifier").value || "";
         const pw = document.getElementById("authPass").value || "";
+        const nameVal = (document.getElementById("authName")?.value || "").trim();
+
+        const parsed = resolveLoginIdentifier(rawId);
+        if (!parsed) return showToast("সঠিক ১১ ডিজিটের মোবাইল নম্বর অথবা বৈধ ইমেইল লিখুন।");
+        if (pw.length < 6) return showToast("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।");
+        if (authMode === "signup" && nameVal.length < 2) return showToast("অ্যাকাউন্ট তৈরি করতে আপনার নাম লিখুন।");
+
+        const btn = document.getElementById("submitAuthBtn");
+        btn.disabled = true;
+
         try {
-          await createUserWithEmailAndPassword(auth, em, pw);
-          showToast("অ্যাকাউন্ট তৈরি ও লগইন হয়েছে");
-        } catch (e) {
-          showToast("সাইন আপ ব্যর্থ: " + e.message);
+          if (authMode === "login") {
+            await signInWithEmailAndPassword(auth, parsed.email, pw);
+            showToast("সফলভাবে লগইন হয়েছে");
+          } else {
+            const cred = await createUserWithEmailAndPassword(auth, parsed.email, pw);
+            await setDoc(doc(db, "users", cred.user.uid), {
+              uid: cred.user.uid,
+              name: nameVal,
+              phone: parsed.phone,
+              email: parsed.isPhone ? "" : parsed.email,
+              createdAt: serverTimestamp()
+            }, { merge: true });
+            showToast("অ্যাকাউন্ট তৈরি ও লগইন সম্পন্ন হয়েছে");
+          }
+        } catch (err) {
+          showToast(friendlyAuthError(err.code, authMode));
+        } finally {
+          btn.disabled = false;
         }
       };
     }
   </script>
 </body>
-  </html>
+</html>
