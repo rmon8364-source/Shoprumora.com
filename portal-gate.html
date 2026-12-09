@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workspace Access</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f3efe9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .gate-card {
+      width: 100%;
+      max-width: 380px;
+      background: #fff;
+      border: 1px solid #e3dbd0;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+    }
+    h2 { font-size: 17px; margin-bottom: 6px; }
+    p { font-size: 12.5px; color: #666; margin-bottom: 14px; }
+    input {
+      width: 100%;
+      border: 1px solid #d5cdc2;
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    button {
+      width: 100%;
+      background: #1e1b18;
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .err { color: #dc2626; font-size: 12px; margin-top: 8px; min-height: 16px; }
+  </style>
+</head>
+<body>
+  <div class="gate-card">
+    <h2>Workspace Verification</h2>
+    <p>Enter workspace passkey to continue.</p>
+    <input type="password" id="passkeyInput" placeholder="Passkey" />
+    <button id="verifyBtn">Continue</button>
+    <div class="err" id="errMsg"></div>
+  </div>
+
+  <script>
+    const SECRET_PASSKEY = "SRM-2026-ADMIN";
+    document.getElementById("verifyBtn").onclick = () => {
+      const val = (document.getElementById("passkeyInput").value || "").trim();
+      if (val === SECRET_PASSKEY) {
+        sessionStorage.setItem("srm_gate_ok", "1");
+        window.location.href = "admin.html";
+      } else {
+        document.getElementById("errMsg").textContent = "Invalid passkey.";
+      }
+    };
+  </script>
+</body>
+</html>
